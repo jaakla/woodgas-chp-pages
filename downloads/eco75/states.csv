@@ -1,8 +1,0 @@
-state,entry,request,K2A,K2B,governor,mix_command,starter,post_cooling,exit
-OFF,Power return or initial,OFF,OPEN,OPEN,INHIBIT,INHIBIT,OFF,INDEPENDENT,Local reset required
-CHECK,Manual reset and hardware permissives proven,OFF,OPEN,OPEN,INHIBIT,INHIBIT,OFF,INDEPENDENT,Prove feedback and source
-READY,External engine ready and stable independent protections,OFF,OPEN,OPEN,EXTERNAL,INHIBIT,OFF,INDEPENDENT,Local enable only
-OBSERVE,Approved test load present and monitored,REQUEST,PERMITTED,PERMITTED,EXTERNAL,MONITOR_ONLY,OFF,INDEPENDENT,Stop or any lost permissive
-BACKUP,Backup positively selected after isolation,OFF,EXTERNAL,EXTERNAL,INHIBIT,INHIBIT,OFF,INDEPENDENT,Separate REF-5 limits and transfer procedure
-TRIP,Fault or unknown input,OFF,OPEN,OPEN,INDEPENDENT_TRIP,INHIBIT,OFF,INDEPENDENT,Manual investigation and reset only
-LOCKOUT,Feedback mismatch or unproven release,OFF,DEMAND_OPEN,DEMAND_OPEN,INDEPENDENT_TRIP,INHIBIT,OFF,INDEPENDENT,Isolation and verified repair required

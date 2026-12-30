@@ -14,7 +14,6 @@
     <a class="brand" href="./"><i data-icon="Box"></i>Puugaasiseade<span>5 kW</span></a>
     <nav aria-label="Projekt">
       <a href="#model" aria-current="page">3D-vaade</a>
-      <button id="eco-toggle" aria-pressed="false" disabled>ECO-7.5</button>
       <button data-dialog="info" aria-label="Projektist"><i data-icon="Info"></i><span>Projektist</span></button>
       <button data-dialog="downloads" class="primary" aria-label="Laadi alla"><i data-icon="Download"></i><span>Laadi alla</span></button>
     </nav>
@@ -26,10 +25,6 @@
       <div>
         <h1>Konteineri koost</h1>
         <p id="subtitle">Soojuse ja elektri koostootmine puugaasist</p>
-        <div id="eco-info" hidden>REF-5 osad · uus paigutus kinnitamata<br>
-          <a href="downloads/eco75/ECO-7.5.pdf" target="_blank" rel="noopener">Elektriskeem ↗</a>
-          <button data-dialog="eco-study">Arvutused ja hinnad</button>
-        </div>
       </div>
       <div class="views">
         <label class="control"><i data-icon="Box"></i>
@@ -40,7 +35,6 @@
             <option value="cut">Lõige</option>
             <option value="flow">Voolud</option>
             <option value="hopper">Punkrikaas</option>
-            <option value="eco">ECO-7.5</option>
             <option value="panel">Juhtplokk</option>
             <option value="front">Eest</option>
             <option value="back">Tagant</option>
@@ -109,9 +103,10 @@
           <input id="hopper-time" type="range" min="0" max="1000" value="0" aria-label="Avanemise etapp">
           <button id="hopper-rewind">Algusse</button>
         </div>
-        <div id="hopper-note"><b>R1 · kavand</b> <span>Riivi tihvt on väljas. Rulli tõmme ja fikseerumine on eeldused. Aeg on näitlik.</span></div>
+        <label id="reveal-label"><input type="checkbox" id="hopper-reveal"> Peida lähem vedru ja selle juhik</label>
+        <div id="hopper-note"><b>R1.1 · kavand</b> <span>Riivi tihvt on väljas. Näidatud on kummagi vedru telgjõud. Avanemisrõhk on katseliselt kinnitamata.</span></div>
       </div>
-      <div id="hopper-key" class="surface"><span>Rull</span><span>Riivi tihvt</span><span>Kaas</span></div>
+      <div id="hopper-key" class="surface"><span>Rull</span><span>Riivi tihvt</span><span>Kaas</span><span>Vedrud</span><output id="hopper-load"></output></div>
     </section>
     <section id="yard-ui" hidden aria-label="Maja ja välisühendused">
       <div id="yard-labels"></div>
@@ -146,7 +141,7 @@
       </aside>
     </section>
     <p id="loading" role="status">Mudeli laadimine…</p>
-    <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/drawings.pdf">Laadi alla algsed joonised</a></noscript>
+    <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/review.pdf">Laadi alla joonised</a></noscript>
     <div class="zoom" role="group" aria-label="Suurendus">
       <button id="plus" class="control" title="Suurenda" aria-label="Suurenda" disabled><i data-icon="Plus"></i></button>
       <button id="minus" class="control" title="Vähenda" aria-label="Vähenda" disabled><i data-icon="Minus"></i></button>
@@ -192,48 +187,19 @@
       <p class="warning">Seade on ehitamata ja katsetamata. Algsetest joonistest puudub elektriskeem ja seiskamisjuhised on vastuolulised (WG-01, WG-02). Nende failide põhjal ei tohi seadet ehitada ega käitada.</p>
     </div>
   </dialog>
-  <dialog id="eco-study" aria-labelledby="study-title">
-    <div class="heading"><h2 id="study-title">ECO-7.5 · elektriosa</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
-    <div class="body">
-      <p>Vaade näitab kümmet REF-5 osa, mida muudatus puudutab. Vali osa, et näha selle seost elektriskeemiga. Uute seadmete mõõtmeid ja kinnitusi pole mudelis kontrollitud.</p>
-      <dl>
-        <dt>Generaatori sihtvõimsus</dt><dd>7,5 kW</dd>
-        <dt>Pärast 0,5 kW omatarvet</dt><dd>7,0 kW</dd>
-        <dt>Vool 230 V ja PF 1 korral</dt><dd>32,61 A</dd>
-        <dt>Vool 230 V ja PF 0,95 korral</dt><dd>34,32 A</dd>
-      </dl>
-      <p class="warning">REF-5 ühine 32 A toiteahel ei sobi. Kontrollida tuleb generaatori mähist, inverteri GEN-sisendit ja sõltumatut väljalülitust. REF-5 piir jääb 5 kW.</p>
-      <h3>Esialgne eelarve ilma käibemaksuta</h3>
-      <dl>
-        <dt>Algmudeli mõõtmised</dt><dd>1 310–3 370 €</dd>
-        <dt>Seadmed ja töö</dt><dd>4 844–9 760 €</dd>
-        <dt>Kokku</dt><dd>6 154–13 130 €</dd>
-      </dl>
-      <p>Hinnang ei hõlma generaatori ega inverteri võimalikku väljavahetamist. Allikad ja eeldused on projektipakis.</p>
-      <div class="files"><a href="downloads/ECO-7.5.zip" download>Laadi alla projektipakk<i data-icon="Download"></i></a></div>
-    </div>
-  </dialog>
   <dialog id="downloads" aria-labelledby="downloads-title">
     <div class="heading"><h2 id="downloads-title">Laadi alla</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
     <div class="body">
-      <p class="warning">Ainult projekti ülevaatuseks. Seade on ehitamata ja katsetamata. Seiskamisjuhised on vastuolulised (WG-02).</p>
-      <h3>ECO-7.5 · elektriosa kavand</h3>
-      <div class="files">
-        <a href="downloads/eco75/ECO-7.5.pdf" download><span>Jõuahel ja juhtimine<small>PDF · E1 ja E2 · inglise keeles</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/eco75/ECO-7.5.qet" download><span>Muudetav elektriskeem<small>QElectroTech · E1 ja E2 koos sümbolitega</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/ECO-7.5.zip" download><span>Projektipakk<small>QElectroTech, PDF, signaalid, töörežiimid ja hinnad</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/eco75/components.csv" download><span>Komponendid ja hinnad<small>CSV · tehnilised andmed ja müüjate viited</small></span><i data-icon="Download"></i></a>
-      </div>
-      <h3>REF-5 · algmudel</h3>
+      <p class="warning">Ainult projekti ülevaatuseks. Seade on ehitamata ja katsetamata. Klemmid ja kaitsed on kinnitamata. Seiskamisjuhised on vastuolulised (WG-02). Nende kavandite järgi ei tohi juhtmeid ühendada.</p>
+      <h3>REF-5 · võrdlusmudel</h3>
       <div class="files">
         <a href="downloads/sheet-26.pdf" download><span>Elektriskeem · leht 26<small>PDF · taastatud põhimõtteskeem kontrollimiseks</small></span><i data-icon="Download"></i></a>
         <a href="downloads/assembly-step.zip" download><span>Koostumudel<small>ZIP · STEP · CadQuerys loodud ja algmudelist pärit kehad</small></span><i data-icon="Download"></i></a>
         <a href="downloads/assembly-ifc.zip" download><span>Koondmudel<small>ZIP · IFC4 · kontrollitud kolmnurkvõrk</small></span><i data-icon="Download"></i></a>
         <a href="downloads/parts.csv" download><span>Osaloend<small>CSV · Kogused, materjalid ja tunnused osade kaupa</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/drawings.pdf" download><span>Algsed joonised, veebikoopia<small>PDF · 48 lehekülge · Leht 26 puudub</small></span><i data-icon="Download"></i></a>
         <a href="downloads/review.pdf" download><span>Joonised kontrollimiseks (WG-01)<small>PDF · 48 lehekülge · Leht 26 on taastatud</small></span><i data-icon="Download"></i></a>
       </div>
-      <small>Jooniste veebikoopiatel on S1 vaaturi viide ajakohastatud.</small>
+      <small>Jooniste veebikoopial on S1 vaaturi viide ajakohastatud.</small>
       <small class="licenses"><a href="LICENSE.md">Litsentsid</a> · <a href="LICENSES/MIT.txt">MIT</a> · <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> · <a href="LICENSES/CERN-OHL-P-2.0.txt">CERN-OHL-P 2.0</a></small>
     </div>
   </dialog>

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="et">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#faf9f4">
+  <title>Puugaasiseade · 3D-vaatur</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="viewer.js"></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="./"><i data-icon="Box"></i>Puugaasiseade<span>5 kW</span></a>
+    <nav aria-label="Projekt">
+      <a href="#model" aria-current="page">3D-vaade</a>
+      <button id="eco-toggle" aria-pressed="false" disabled>ECO-7.5</button>
+      <button data-dialog="info" aria-label="Projektist"><i data-icon="Info"></i><span>Projektist</span></button>
+      <button data-dialog="downloads" class="primary" aria-label="Laadi alla"><i data-icon="Download"></i><span>Laadi alla</span></button>
+    </nav>
+  </header>
+
+  <main>
+    <canvas id="model" tabindex="0" aria-label="Konteineri 3D-mudel. Pööramiseks lohista, nihutamiseks lohista hiire parema nupuga. Suurendamiseks vii kaks sõrme lahku. Klaviatuuriga saad detaile valida menüüst „Osad“."></canvas>
+    <div class="top">
+      <div>
+        <h1>Konteineri koost</h1>
+        <p id="subtitle">Soojuse ja elektri koostootmine puugaasist</p>
+        <div id="eco-info" hidden>REF-5 osad · uus paigutus kinnitamata<br>
+          <a href="downloads/eco75/ECO-7.5.pdf" target="_blank" rel="noopener">Elektriskeem ↗</a>
+          <button data-dialog="eco-study">Arvutused ja hinnad</button>
+        </div>
+      </div>
+      <div class="views">
+        <label class="control"><i data-icon="Box"></i>
+          <select id="view" aria-label="Vaade" disabled>
+            <option value="iso">Ruumivaade</option>
+            <option value="eco">ECO-7.5</option>
+            <option value="panel">Juhtplokk</option>
+            <option value="front">Eest</option>
+            <option value="back">Tagant</option>
+            <option value="top">Pealt</option>
+            <option value="end">Mootori poolt</option>
+            <option value="site">Kogu paigaldis</option>
+            <option value="custom" hidden>Vaba vaade</option>
+          </select><i data-icon="ChevronDown"></i>
+        </label>
+        <button id="full" class="control" title="Täisekraanile" aria-label="Täisekraanile"><i data-icon="Maximize"></i></button>
+      </div>
+    </div>
+
+    <p id="loading" role="status">Mudeli laadimine…</p>
+    <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/drawings.pdf">Laadi alla algsed joonised</a></noscript>
+    <div class="zoom" role="group" aria-label="Suurendus">
+      <button id="plus" class="control" title="Suurenda" aria-label="Suurenda" disabled><i data-icon="Plus"></i></button>
+      <button id="minus" class="control" title="Vähenda" aria-label="Vähenda" disabled><i data-icon="Minus"></i></button>
+      <button id="fit" class="control" title="Mahuta vaatesse" aria-label="Mahuta vaatesse" disabled><i data-icon="Scan"></i></button>
+    </div>
+    <canvas id="axes" width="216" height="216" aria-hidden="true"></canvas>
+    <div class="tools">
+      <aside id="selection" class="surface" hidden>
+        <div aria-live="polite">
+          <strong id="name"></strong>
+          <small id="detail"></small>
+        </div>
+        <button id="isolate" aria-pressed="false">Näita eraldi</button>
+        <button id="clear" title="Tühista valik" aria-label="Tühista valik"><i data-icon="X"></i></button>
+      </aside>
+      <div class="toolbar surface" role="group" aria-label="Mudeli juhtimine">
+        <button id="orbit" aria-pressed="false" title="Käivita või peata vaate pööramine" disabled><i data-icon="Play"></i>Pööra</button>
+        <button id="shell" aria-pressed="true" title="Näita või peida väliskest ja uksed" disabled><i data-icon="Layers"></i>Kest</button>
+        <button id="parts" data-dialog="catalog" disabled><i data-icon="List"></i>Osad</button>
+        <button id="reset" title="Taasta algvaade ja tühista valik" disabled><i data-icon="RotateCcw"></i>Algvaade</button>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <span><i data-icon="TriangleAlert"></i>Ehitamata ja katsetamata · Ainult ülevaatuseks</span>
+    <span class="hints"><i data-icon="Mouse"></i>Lohista pööramiseks <span>Suumi hiirerattaga</span></span>
+  </footer>
+
+  <dialog id="info" aria-labelledby="info-title">
+    <div class="heading"><h2 id="info-title">Projektist</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
+    <div class="body">
+      <p>Projekt näeb ette, et 20-jalasesse kõrgendatud merekonteinerisse paigaldatakse puugaasigeneraator, mootor ja elektrigeneraator. Seade varustaks kodu talvel elektri ja soojusega.</p>
+      <p>Puugaas läbib tsükloni, jahutid ja filtri ning jõuab Toyota 4Y mootorisse. Jahutusringist saadav soojus salvestuks akupaaki.</p>
+      <dl>
+        <dt>Kavandatud elektrivõimsus</dt><dd>5 kW</dd>
+        <dt>Hinnanguline soojusvõimsus akupaaki</dt><dd>15–17 kW</dd>
+        <dt>Algmudeli kuupäev</dt><dd>29.12.2026</dd>
+      </dl>
+      <h3>Mudeli vaatamine</h3>
+      <p>Algmudelis on uksed avatud. Nupuga „Kest“ saad vaadata konteineri sisemust. Vali „Juhtplokk“, et näha lüliteid ja juhendtahvlit lähemalt. Vaates „Kogu paigaldis“ näed ka vaiu, elektrikaabli kaitsetoru ja varugeneraatorit.</p>
+      <p>Vali osa otse mudelilt või otsi seda menüüst „Osad“. Vaate nihutamiseks lohista kahe sõrme või hiire parema nupuga.</p>
+      <p>Nupp „Pööra“ liigutab kaamerat. Vaatur ei jäljenda seadme tööd ega kontrolli osade liikumisruumi.</p>
+      <p class="warning">Seade on ehitamata ja katsetamata. Algsetest joonistest puudub elektriskeem ja seiskamisjuhised on vastuolulised (WG-01, WG-02). Nende failide põhjal ei tohi seadet ehitada ega käitada.</p>
+    </div>
+  </dialog>
+  <dialog id="eco-study" aria-labelledby="study-title">
+    <div class="heading"><h2 id="study-title">ECO-7.5 · elektriosa</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
+    <div class="body">
+      <p>Vaade näitab kümmet REF-5 osa, mida muudatus puudutab. Vali osa, et näha selle seost elektriskeemiga. Uute seadmete mõõtmeid ja kinnitusi pole mudelis kontrollitud.</p>
+      <dl>
+        <dt>Generaatori sihtvõimsus</dt><dd>7,5 kW</dd>
+        <dt>Pärast 0,5 kW omatarvet</dt><dd>7,0 kW</dd>
+        <dt>Vool 230 V ja PF 1 korral</dt><dd>32,61 A</dd>
+        <dt>Vool 230 V ja PF 0,95 korral</dt><dd>34,32 A</dd>
+      </dl>
+      <p class="warning">REF-5 ühine 32 A toiteahel ei sobi. Kontrollida tuleb generaatori mähist, inverteri GEN-sisendit ja sõltumatut väljalülitust. REF-5 piir jääb 5 kW.</p>
+      <h3>Esialgne eelarve ilma käibemaksuta</h3>
+      <dl>
+        <dt>Algmudeli mõõtmised</dt><dd>1 310–3 370 €</dd>
+        <dt>Seadmed ja töö</dt><dd>4 844–9 760 €</dd>
+        <dt>Kokku</dt><dd>6 154–13 130 €</dd>
+      </dl>
+      <p>Hinnang ei hõlma generaatori ega inverteri võimalikku väljavahetamist. Allikad ja eeldused on projektipakis.</p>
+      <div class="files"><a href="downloads/ECO-7.5.zip" download>Laadi alla projektipakk<i data-icon="Download"></i></a></div>
+    </div>
+  </dialog>
+  <dialog id="downloads" aria-labelledby="downloads-title">
+    <div class="heading"><h2 id="downloads-title">Laadi alla</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
+    <div class="body">
+      <p class="warning">Ainult projekti ülevaatuseks. Seade on ehitamata ja katsetamata. Seiskamisjuhised on vastuolulised (WG-02).</p>
+      <h3>ECO-7.5 · elektriosa kavand</h3>
+      <div class="files">
+        <a href="downloads/eco75/ECO-7.5.pdf" download><span>Jõuahel ja juhtimine<small>PDF · E1 ja E2 · inglise keeles</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/eco75/ECO-7.5.qet" download><span>Muudetav elektriskeem<small>QElectroTech · E1 ja E2 koos sümbolitega</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/ECO-7.5.zip" download><span>Projektipakk<small>QElectroTech, PDF, signaalid, töörežiimid ja hinnad</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/eco75/components.csv" download><span>Komponendid ja hinnad<small>CSV · tehnilised andmed ja müüjate viited</small></span><i data-icon="Download"></i></a>
+      </div>
+      <h3>REF-5 · algmudel</h3>
+      <div class="files">
+        <a href="downloads/sheet-26.pdf" download><span>Elektriskeem · leht 26<small>PDF · taastatud põhimõtteskeem kontrollimiseks</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/assembly-step.zip" download><span>Koostumudel<small>ZIP · STEP · CadQuerys loodud ja algmudelist pärit kehad</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/assembly-ifc.zip" download><span>Koondmudel<small>ZIP · IFC4 · kontrollitud kolmnurkvõrk</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/parts.csv" download><span>Osaloend<small>CSV · Kogused, materjalid ja tunnused osade kaupa</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/drawings.pdf" download><span>Algsed joonised, veebikoopia<small>PDF · 48 lehekülge · Leht 26 puudub</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/review.pdf" download><span>Joonised kontrollimiseks (WG-01)<small>PDF · 48 lehekülge · Leht 26 on taastatud</small></span><i data-icon="Download"></i></a>
+      </div>
+      <small>Jooniste veebikoopiatel on S1 vaaturi viide ajakohastatud.</small>
+      <small class="licenses"><a href="LICENSE.md">Litsentsid</a> · <a href="LICENSES/MIT.txt">MIT</a> · <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> · <a href="LICENSES/CERN-OHL-P-2.0.txt">CERN-OHL-P 2.0</a></small>
+    </div>
+  </dialog>
+  <dialog id="catalog" aria-labelledby="catalog-title">
+    <div class="heading"><h2 id="catalog-title">Osad</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
+    <div class="body">
+      <label class="search"><i data-icon="Search"></i><input autofocus type="search" aria-label="Otsi osi" placeholder="Otsi nime, tunnuse, materjali või rühma järgi"></label>
+      <p id="count" aria-live="polite"></p>
+      <div id="results"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+item,low_net_eur,high_net_eur,basis
+Measurement and laboratory access with baseline engineering,1310,3370,Existing ECO study phase one including 8–16 specialist hours
+K2 pair + M1 + SR1 + PS pair + PLC1,869,1100,Net basket rounded up with high case for supplier variation
+ECU1 + LS1 + F1 + S1,1075,1300,Net planning allowances 900 + 125 + 50 with high case contingency
+Independent protection and feedback,500,1400,U1 R1 OS1 WD interfaces and transfer feedback allowance
+Instrumentation and interfaces,350,1000,Trigger isolation drivers relays and signal conditioning allowance
+Power integration,450,1200,Enclosure environmental control cables terminations protection allowance
+Electrician,480,960,12–24 h times 40 EUR/h
+Design integration and verification,1120,2800,16–40 h times 70 EUR/h

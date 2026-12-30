@@ -1,0 +1,205 @@
+source,source_shape,name_et,material,quantity,geometry,solids,volume_mm3,tags
+air_filter.part.txt,70b4420e73c383519f63:572866771438059,Mootori õhufilter,Stainless steel mesh,1,CadQuery,1,494557.4178,air_filter
+air_gland.part.txt,70b4420e73c383519f63:4169492273659438,Õhutoru tihendiäärik,S235 steel,1,CadQuery,1,71243.4674,gasifier.air_gland
+air_pipe.part.txt,70b4420e73c383519f63:3722842961431554,Õhutoru,304 stainless,1,CadQuery,1,65811.5909,gasifier.air_pipe
+air_tee.part.txt,70b4420e73c383519f63:6637821202558902,Kolmik G1 1/4,360 brass,1,CadQuery,1,78494.8066,gasifier.air_tee
+air_throttle.part.txt,70b4420e73c383519f63:335306553554937,Õhuklapp hoovaga,304 stainless,1,CadQuery,1,10889.4004,air_throttle
+air_valve.part.txt,70b4420e73c383519f63:1830225079827291,Õhu tagasilöögiklapp ja sulgeklapp,360 brass,1,CadQuery,1,584659.0749,gasifier.air_valve
+alternator.part.txt,70b4420e73c383519f63:7501234884720045,Generaator Mecc Alte ECP3-1L/4C,Alternator,1,CadQuery,1,21493642.3506,alternator
+arrester.part.txt,70b4420e73c383519f63:7785779127287545,Leegikaitse DN50,304 stainless,3,CadQuery,3,1789133.0733,arrester_cold | arrester_engine | arrester_fan
+arrester_det.part.txt,70b4420e73c383519f63:7785779127287545,Detonatsioonikindel leegikaitse DN50,304 stainless,1,CadQuery,1,596377.6911,arrester
+ash_cover.part.txt,70b4420e73c383519f63:5678469940559532,Tuhaluugi isolatsioonikate käepidemega,Stone wool with sheet,1,CadQuery,1,2004868.988,gasifier.ash_cover
+ash_door.part.txt,70b4420e73c383519f63:2392718696384649,Tuhaluuk,S235 steel,1,CadQuery,1,364519.4337,gasifier.ash_door
+ash_seal.part.txt,70b4420e73c383519f63:353045506277648,Tuhaluugi tihend,Ceramic fibre,1,CadQuery,1,16806.7964,gasifier.ash_seal
+ash_switch.part.txt,70b4420e73c383519f63:2953686809746841,Tuhaluugi asendilüliti,S235 steel,1,CadQuery,1,29718.7964,gasifier.ash_switch
+awning.part.txt,70b4420e73c383519f63:1616951472664928,Varikatus,S235 steel,2,CadQuery,2,11142839.687,awning_store | awning_elec
+awning.part.txt,70b4420e73c383519f63:2047050675181088,Varikatus,S235 steel,1,CadQuery,1,8805501.3327,awning_back
+awning.part.txt,70b4420e73c383519f63:2743003201273082,Varikatus,S235 steel,1,CadQuery,1,6308450.9211,awning_door
+awning.part.txt,70b4420e73c383519f63:7972130626963371,Varikatus,S235 steel,1,CadQuery,1,10561369.488,awning_front
+ball_valve.part.txt,70b4420e73c383519f63:4862251624663703,Kuulkraan DN50,304 stainless,1,CadQuery,1,366553.332,valve_engine
+battery_48v.part.txt,70b4420e73c383519f63:1935423509693608,"LFP-aku 48 V, 16 kWh",Battery module,2,CadQuery+STEP,2,191169288.4096,batteries[0] | batteries[1]
+battery_alarm.part.txt,70b4420e73c383519f63:7883707734859731,Elektriruumi suitsu- ja gaasiandur,Sensor,1,CadQuery,1,519395.0805,battery_alarm
+battery_box.part.txt,70b4420e73c383519f63:2178631817120301,Akukast,S235 steel,1,CadQuery,1,43575711.1474,battery_box
+battery_stop.part.txt,70b4420e73c383519f63:7380908191013424,Akude ja PV väljalüliti,Switch box,1,CadQuery+STEP,1,2834264.7214,battery_stop
+belt_cover.part.txt,70b4420e73c383519f63:5376939309699757,Peaääriku isolatsioonivöö,Stone wool with sheet,1,CadQuery,1,11597766.4737,gasifier.belt_cover
+belt_guard.part.txt,70b4420e73c383519f63:423375265906894,Rihmade kaitse,S235 steel,1,CadQuery,1,573726.3125,belt_guard
+blast_lid.part.txt,70b4420e73c383519f63:6535277624801250,"Gaasisti plahvatusluuk DN250, vedrukaanega",304 stainless,1,CadQuery,1,407587.0893,gasifier.relief_lid
+cable_rod.part.txt,70b4420e73c383519f63:4750120156677508,Trossi varras kahvliga,304 stainless,1,CadQuery,1,6786.1118,valve_lever_rod
+cable_rod.part.txt,70b4420e73c383519f63:7486356395026565,Trossi varras kahvliga,304 stainless,1,CadQuery,1,9299.3859,valve_arm_rod
+cable_rod.part.txt,70b4420e73c383519f63:8766532038024453,Trossi varras kahvliga,304 stainless,1,CadQuery,1,5780.8022,shake_lever_rod
+chip_bin.part.txt,70b4420e73c383519f63:5320801749105220,Klotside puistesalv,Plywood,1,CadQuery,9,348977080.0,chip_bin
+chip_gate.part.txt,70b4420e73c383519f63:1477128434869651,Klotsisalve alumine siiberluuk,S235 steel,1,CadQuery,2,1790654.8118,chip_gate
+chips.part.txt,70b4420e73c383519f63:5045764327481227,"Jämefilter, puidulaast",Wood chips,1,CadQuery,1,28258500.2553,chips
+cladding.part.txt,70b4420e73c383519f63:4381340231614929,Isolatsioon ja katteplekk,Stone wool with sheet,1,CadQuery,1,46770472.5236,gasifier.cladding
+co_sensor.part.txt,70b4420e73c383519f63:2126703827312684,Mootoriruumi CO-andur,Sensor,1,CadQuery,1,1113164.4199,co_sensor
+co_sensor_gas.part.txt,70b4420e73c383519f63:2126703827312684,Gaasipoole CO-andur,Sensor,1,CadQuery,1,1113164.4199,co_sensor_gas
+cold_pipe.part.txt,70b4420e73c383519f63:5621595584332303,Toru vesijahutist leegikaitseni,S235 steel,1,CadQuery,1,187587.2118,cold_pipe
+cold_stub.part.txt,70b4420e73c383519f63:7944025887047906,Otsik äärikuga õhkjahuti muhvile,S235 steel,1,CadQuery,1,93352.8027,cold_stub
+condensate_pot.part.txt,70b4420e73c383519f63:8749054403142286,Kondensaadinõu,304 stainless,1,CadQuery,1,597767.8306,condensate_pot
+container.part.txt,70b4420e73c383519f63:7730578993140361,"Merekonteiner 20 jalga HC, ümber ehitatud",Corten steel,1,STEP,1,750247974.156,container
+control_box.part.txt,70b4420e73c383519f63:5570269411949969,"Juhtkilp: võti, kontroll ja säde",S235 steel,1,STEP,1,24014901.1713,control_box
+coolant_pump.part.txt,70b4420e73c383519f63:7517546930762931,Glükooli ringluspump 12 V,Pump,1,CadQuery,1,1364522.5166,coolant_pump
+cooler_core.part.txt,70b4420e73c383519f63:686834734692881,Vesijahuti korpus torukimbuga,S235 steel,1,CadQuery,1,4346144.364,cooler_core
+cooler_high.part.txt,70b4420e73c383519f63:3864987862313330,Jahuti ülemine kamber,S235 steel,1,CadQuery,1,555942.1057,cooler_high
+cooler_jacket.part.txt,70b4420e73c383519f63:4444596783153729,Jahuti ülemise kambri isolatsioon,Stone wool with sheet,1,CadQuery,1,2305881.9447,cooler_jacket
+cooler_low.part.txt,70b4420e73c383519f63:645020745611162,Jahuti alumine kamber,S235 steel,1,CadQuery,1,1351080.6705,cooler_low
+coupling.part.txt,70b4420e73c383519f63:7906768424939486,Elastne sidur,1018 steel,1,CadQuery,1,1533725.5335,coupling
+coupling_guard.part.txt,70b4420e73c383519f63:1048357493866972,Siduri kaitse,S235 steel,1,CadQuery,1,219710.6288,coupling_guard
+cyclone.part.txt,70b4420e73c383519f63:4175667424123277,Tsüklon,S235 steel,1,CadQuery,1,1005941.1072,cyclone
+cyclone_jacket.part.txt,70b4420e73c383519f63:1038763555894051,Tsükloni isolatsioon,Stone wool with sheet,1,CadQuery,1,8081790.733,cyclone_jacket
+dc_panel.part.txt,70b4420e73c383519f63:4115678750472509,48 V kilp,Switch box,1,CadQuery,1,12523827.2501,dc_panel
+deck.part.txt,70b4420e73c383519f63:7687116633252798,Põhjaplaat,S235 steel,1,CadQuery,1,8078496.0,deck
+drain_valve.part.txt,70b4420e73c383519f63:5499289764457946,Tühjenduskraan 1/2 tolli,360 brass,4,CadQuery,4,90601.8712,drain_valves[0] | drain_valves[1] | drain_valves[2] | drain_valves[3]
+dust_pot.part.txt,70b4420e73c383519f63:3261595857196659,Tolmukogur,S235 steel,1,CadQuery,1,280484.4564,dust_pot
+elec_damper.part.txt,70b4420e73c383519f63:655082823339284,Elektriruumi õhuklapp,Galvanized steel,2,CadQuery,2,2445931.8746,elec_dampers[0] | elec_dampers[1]
+elec_door.part.txt,70b4420e73c383519f63:6773081362413935,Elektriruumi välisuks,S235 steel,1,CadQuery+STEP,1,53383466.3684,elec_door
+elec_ducts.part.txt,70b4420e73c383519f63:7490268038121896,Elektriruumi kaablikanalid,Cable duct,1,CadQuery,2,9549000.0,elec_ducts
+elec_frame.part.txt,70b4420e73c383519f63:7834653743686804,Kinnise otsaseina avaraamid,S235 steel,1,CadQuery,2,20500000.0,elec_frame
+elec_lining.part.txt,70b4420e73c383519f63:1479519699136629,Elektriruumi soojustus ja põrand,Mineral wool sandwich panel,1,CadQuery,1,509273275.9941,elec_lining
+elec_panel.part.txt,70b4420e73c383519f63:2127220032789101,Elektriruumi kilbid,Switch box,1,CadQuery,2,30279674.1149,elec_panel
+elec_rack.part.txt,70b4420e73c383519f63:4843143441223733,Elektriruumi kanderaam,S235 steel,1,CadQuery,2,27473800.0,elec_rack
+elec_relief.part.txt,70b4420e73c383519f63:3552127149104009,Elektriruumi kergpaneel,Insulated panel,1,CadQuery+STEP,1,54735960.3852,elec_relief
+end_door.part.txt,70b4420e73c383519f63:3695486845296732,Mootoriruumi otsauks,Corten steel,1,CadQuery,3,221323785.3321,end_door_back
+end_door_vent.part.txt,70b4420e73c383519f63:214546918047609,Mootoriruumi otsauks õhupiludega,Corten steel,1,CadQuery,4,211161627.3774,end_door_front
+engine.part.txt,70b4420e73c383519f63:8663175517876398,"Mootor Toyota 4Y, 2,2 l",Engine,1,CadQuery,1,86200058.4704,engine
+engine_air_duct.part.txt,70b4420e73c383519f63:3615010342417699,Mootori oma õhutoru,Stainless steel,1,CadQuery,1,3053915.8358,engine_air_duct
+engine_base.part.txt,70b4420e73c383519f63:1579006554813111,Mootori ja generaatori ühine alus,S235 steel,1,CadQuery,1,5263363.9296,engine_base
+engine_deck.part.txt,70b4420e73c383519f63:3469120268973289,Mootoriraami plaat,S235 steel,1,CadQuery,1,5359104.0,engine_deck
+engine_fan.part.txt,70b4420e73c383519f63:5023849559105093,Varuradiaatori ventilaator,PA12,1,CadQuery,1,1806963.5844,engine_fan
+engine_frame.part.txt,70b4420e73c383519f63:3713381668138985,Mootoriraam,S235 steel,1,CadQuery,1,8232770.6899,engine_frame
+engine_radiator.part.txt,70b4420e73c383519f63:5260409188811525,Mootori varuradiaator,6061-T6,1,CadQuery,1,5491491.6316,engine_radiator
+engine_rails.part.txt,70b4420e73c383519f63:1427914425883639,Mootoriraami liugrööpad,S235 steel,1,CadQuery,2,1233600.0,engine_rails
+exhaust.part.txt,70b4420e73c383519f63:7880633490188281,Heitgaasitoru summutiga,304 stainless,1,CadQuery,1,5503022.9937,exhaust
+exhaust_bend_guard.part.txt,70b4420e73c383519f63:7323780817528674,Heitgaasi põlve kaitse,S235 steel,1,CadQuery,1,405999.8237,exhaust_bend_guard
+exhaust_exchanger.part.txt,70b4420e73c383519f63:1054797395808762,Heitgaasi soojusvaheti,304 stainless,1,CadQuery,1,8521504.4971,exhaust_exchanger
+exhaust_guard.part.txt,70b4420e73c383519f63:4147252685056163,Heitgaasiosade kaitsevõre,S235 steel,1,CadQuery,1,1451785.3813,exhaust_guard
+exhaust_header.part.txt,70b4420e73c383519f63:8409772343228411,Heitgaasi ühendustoru,304 stainless,1,CadQuery,1,134013.785,exhaust_header
+exhaust_stay.part.txt,70b4420e73c383519f63:1096898872759291,Heitgaasitoru tõmmits,S235 steel,1,CadQuery,1,310287.4391,exhaust_stay_b
+exhaust_stay.part.txt,70b4420e73c383519f63:2642380994216514,Heitgaasitoru tõmmits,S235 steel,1,CadQuery,1,310287.4391,exhaust_stay_a
+exhaust_stay.part.txt,70b4420e73c383519f63:7476210286190344,Heitgaasitoru tõmmits,S235 steel,1,CadQuery,1,445049.3848,exhaust_stay_c
+exhaust_top.part.txt,70b4420e73c383519f63:6584879249519424,Heitgaasitoru ülemine osa,304 stainless,1,CadQuery,1,1118156.5369,exhaust_top
+fan_box.part.txt,70b4420e73c383519f63:5430119460040287,Käivitusventilaatori kapp,S235 steel,1,CadQuery,1,20884263.5874,fan_box
+fan_spool.part.txt,70b4420e73c383519f63:2031759840891269,Ventilaatori vahetoru,S235 steel,1,CadQuery,1,417002.3843,fan_spool
+fill_clamp.part.txt,70b4420e73c383519f63:4970479130387089,Täiteluugi silmuspolt tähtnupuga,Steel 8.8,2,CadQuery,2,129107.1136,gasifier.fill_clamp[0] | gasifier.fill_clamp[1]
+fill_door.part.txt,70b4420e73c383519f63:5860577278684743,Täiteluugi uks,S235 steel,1,CadQuery,1,1482374.5008,gasifier.fill_door
+fill_lock.part.txt,70b4420e73c383519f63:8558025224302740,Täiteluugi lukustusriiv,S235 steel,1,CadQuery,1,231813.5043,gasifier.fill_lock
+fill_step.part.txt,70b4420e73c383519f63:51629159624026,Täitmisplatvorm,S235 steel,1,STEP,1,21342530.3748,fill_step
+fill_switch.part.txt,70b4420e73c383519f63:7840155483534208,Täiteluugi asendilüliti,S235 steel,1,CadQuery,1,95227.7805,gasifier.fill_switch
+filter_drum.part.txt,70b4420e73c383519f63:3861472317187264,Filtri korpus,S235 steel,1,CadQuery,1,3699168.8671,filter_drum
+filter_jacket.part.txt,70b4420e73c383519f63:130853363947456,Filtri alaosa soojustus,Stone wool with sheet,1,CadQuery,1,6581140.799,filter_jacket
+filter_lid.part.txt,70b4420e73c383519f63:2079097067272676,"Filtri kaas, vedrudega plahvatusluuk",S235 steel,1,CadQuery,1,921958.0523,filter_lid
+filter_plate.part.txt,70b4420e73c383519f63:2857679745803352,Filtri võreplaat,304 stainless,2,CadQuery,2,547671.8004,plate_low | plate_high
+fine_layer.part.txt,70b4420e73c383519f63:3932381006010900,"Peenfilter, klaasvildist",Glass felt,1,CadQuery,1,10927166.1075,fine_layer
+fire_walls.part.txt,70b4420e73c383519f63:8170595113278647,Tuletõkkeseinad,Mineral wool sandwich panel,1,CadQuery,3,1864970650.6099,fire_walls
+flange_cover.part.txt,70b4420e73c383519f63:5693232049391591,Äärikupaari isolatsioonikate,Stone wool with sheet,1,CadQuery,1,902666.2308,link_cover
+flange_cover.part.txt,70b4420e73c383519f63:8098213127277730,Äärikupaari isolatsioonikate,Stone wool with sheet,1,CadQuery,1,1313111.2715,outlet_cover
+flare_arm.part.txt,70b4420e73c383519f63:6986943254921301,Tõrviku konsool,S235 steel,1,CadQuery,1,217322.0498,flare_arm_low
+flare_arm.part.txt,70b4420e73c383519f63:89170058062671,Tõrviku konsool,S235 steel,1,CadQuery,1,217322.0498,flare_arm_high
+flare_line.part.txt,70b4420e73c383519f63:2213686150396286,Tõrviku gaasitoru,S235 steel,1,CadQuery,1,289762.4224,flare_line
+flare_valve.part.txt,70b4420e73c383519f63:916196149462806,"Tõrvikuklapp DN50, pingeta lahti",304 stainless,1,CadQuery,1,1053402.5341,valve_flare
+floor_plate.part.txt,70b4420e73c383519f63:4252327250354540,Teraspõrand,S235 steel,1,CadQuery,1,45435000.0,floor_plate
+floor_vent.part.txt,70b4420e73c383519f63:2504703698602071,Klotsisalve põrandarest,304 stainless,4,CadQuery,4,1075680.0,floor_vents[0] | floor_vents[1] | floor_vents[2] | floor_vents[3]
+flow_switch.part.txt,70b4420e73c383519f63:299219469367339,Õhuvoolu lüliti,Switch box,1,CadQuery,1,273609.8401,flow_switch
+frame.part.txt,70b4420e73c383519f63:8410219378874966,Alusraam,S235 steel,1,CadQuery,1,11667371.8583,skid
+gas_hose.part.txt,70b4420e73c383519f63:1198879835229814,Gaasivoolik DN50 äärikutega,304 stainless,1,CadQuery,1,1537701.7446,gas_hose
+gas_valve.part.txt,70b4420e73c383519f63:8284755425897239,"Mootoriklapp DN50, pingeta kinni",Aluminium valve,1,CadQuery,1,832702.1113,gas_valve
+gate_fixed.part.txt,70b4420e73c383519f63:1591751819226897,Kinnine ribipaneel tõrviku toru juures,S235 steel,1,CadQuery,1,3087467.2658,gate_back_fixed
+gate_leaf.part.txt,70b4420e73c383519f63:1560937725243010,Ribidega väravaleht,S235 steel,1,CadQuery,1,5471298.9753,gate_front_b
+gate_leaf.part.txt,70b4420e73c383519f63:2506846272699435,Ribidega väravaleht,S235 steel,1,CadQuery,1,5442663.9753,gate_back_a
+gate_leaf.part.txt,70b4420e73c383519f63:5624996624327599,Ribidega väravaleht,S235 steel,1,CadQuery,1,5442663.9753,gate_back_b
+gate_leaf.part.txt,70b4420e73c383519f63:7076195400386212,Ribidega väravaleht,S235 steel,1,CadQuery,1,7264028.9754,gate_front_a
+gate_post.part.txt,70b4420e73c383519f63:8095536704904256,Tagumise värava vahepost,S235 steel,1,CadQuery,1,1859136.0,gate_back_post
+gauge.part.txt,70b4420e73c383519f63:8085731645869373,Näidik,304 stainless,2,CadQuery,2,234968.5582,gauge_pressure | gauge_heat
+gen_inlet.part.txt,70b4420e73c383519f63:8825943278217274,Bensiinigeneraatori seinapistik,Polycarbonate,1,STEP,1,4140992.7362,gen_inlet
+gen_shelter.part.txt,70b4420e73c383519f63:800198081266989,Bensiinigeneraatori varjualune,S235 steel,1,CadQuery,1,41634246.6758,gen_shelter
+gen_switch.part.txt,70b4420e73c383519f63:1203726787864655,Ümberlüliti PUUGAAS–0–BENSIIN,Polycarbonate,1,STEP,1,2548788.9852,gen_switch
+grate.part.txt,70b4420e73c383519f63:1154400267293234,Rest,1.4841 stainless,1,CadQuery,1,199157.4951,gasifier.grate
+grate_bolt.part.txt,70b4420e73c383519f63:1175492559856418,Resti lukustuspolt,304 stainless,1,CadQuery,1,4577.5044,gasifier.grate_bolt
+grate_shaft.part.txt,70b4420e73c383519f63:2025575165474513,Resti võll ja hoob,304 stainless,1,CadQuery,1,213962.1189,gasifier.grate_shaft
+grip.part.txt,70b4420e73c383519f63:7284513154053593,Soojustatud käepide,Bakelite,1,CadQuery,1,66067.5533,gasifier.grip
+guide_board.part.txt,70b4420e73c383519f63:2042286214878390,"Juhendtahvel: käivitus, seiskamine, hooldus",Aluminum 5052,1,CadQuery,1,2045380.0226,guide_board
+hearth.part.txt,70b4420e73c383519f63:5787477941762336,Kolle,1.4841 stainless,1,CadQuery,1,2116564.4379,gasifier.hearth
+heat_sensor.part.txt,70b4420e73c383519f63:7346206561345160,Kuumaandur,Sensor,3,CadQuery,3,739354.9815,heat_sensors[0] | heat_sensors[1] | heat_sensors[2]
+hopper.part.txt,70b4420e73c383519f63:906938800008559,Punker,S235 steel,1,CadQuery,1,8303019.2451,gasifier.hopper
+hot_pipe.part.txt,70b4420e73c383519f63:7450648145407663,Kuumtoru tsüklonist jahutisse,S235 steel,1,CadQuery,1,380918.8679,hot_pipe
+hot_pipe_jacket.part.txt,70b4420e73c383519f63:2420398141368403,Kuumtoru isolatsioon,Stone wool with sheet,1,CadQuery,1,3466635.316,hot_pipe_jacket
+inverter.part.txt,70b4420e73c383519f63:6382680474472454,Hübriidinverter 1 faas,Inverter,1,CadQuery,1,93242723.3875,inverter
+label_strip.part.txt,70b4420e73c383519f63:8256411068218471,Nuppude ja hoobade sildid,Aluminum 5052,1,STEP,4,711009.3542,label_strip
+lamp_panel.part.txt,70b4420e73c383519f63:8943980415803833,Lambi- ja näidikupaneel,Polycarbonate,1,STEP,1,15377511.3907,lamp_panel
+latch.part.txt,70b4420e73c383519f63:4898990435747303,Kaane sulgur,304 stainless,1,CadQuery,1,36839.385,gasifier.latch
+latch_tool.part.txt,70b4420e73c383519f63:5013503541972573,Sulguri proovikang,S235 steel,1,CadQuery,1,99433.3385,latch_tool
+level_switch.part.txt,70b4420e73c383519f63:121099008223763,Kütuse taseme lüliti,6061-T6,1,CadQuery,1,734361.3759,gasifier.level_switch
+lever_base.part.txt,70b4420e73c383519f63:1439802543081716,Hoova kahvel ja alusplaat,S235 steel,1,CadQuery,1,215650.5834,shake_lever_base
+lever_base.part.txt,70b4420e73c383519f63:222381455378885,Hoova kahvel ja alusplaat,S235 steel,1,CadQuery,1,215650.5834,valve_lever_base
+lid.part.txt,70b4420e73c383519f63:111872445569589,Vedrukaas,S235 steel,1,CadQuery,1,993662.8258,gasifier.lid
+lid_bolt.part.txt,70b4420e73c383519f63:8394227967463064,Kaane lukustusriiv,S235 steel,1,CadQuery,1,29195.5976,gasifier.lid_bolt
+lid_bolt_pin.part.txt,70b4420e73c383519f63:5402464679886235,Lukustusriivi tihvt,304 stainless,1,CadQuery,1,2010.6193,gasifier.lid_bolt_pin
+lid_buffer.part.txt,70b4420e73c383519f63:124146657993344,Kaane kummipuhver,Rubber,2,CadQuery,2,106434.3994,gasifier.lid_buffer[0] | gasifier.lid_buffer[1]
+lid_seal.part.txt,70b4420e73c383519f63:6889480692881508,Kaane tihend,Silicone,1,CadQuery,1,132889.3692,gasifier.lid_seal
+lid_spring.part.txt,70b4420e73c383519f63:4411069504771935,Tikkpolt M8 pika vedruga,304 stainless,8,CadQuery,8,105052.8584,filter_lid_springs[0] | filter_lid_springs[1] | filter_lid_springs[2] | filter_lid_springs[3] | filter_lid_springs[4] | filter_lid_springs[5] | filter_lid_springs[6] | filter_lid_springs[7]
+lid_switch.part.txt,70b4420e73c383519f63:1005555674986258,Kaane asendilüliti,S235 steel,1,CadQuery,1,7898.0973,gasifier.lid_switch
+light_cap.part.txt,70b4420e73c383519f63:6040968356816193,Süüteava kork ketiga,360 brass,1,CadQuery,1,59768.6192,gasifier.light_cap
+lock_pin.part.txt,70b4420e73c383519f63:4320486995802862,Kaane lukustustihvt,304 stainless,1,CadQuery,1,5529.2031,gasifier.lock_pin
+main_bolt.part.txt,70b4420e73c383519f63:5607120579044586,Polt M10 mutriga,Steel 8.8,12,CadQuery,12,60674.3628,gasifier.main_bolt[0] | gasifier.main_bolt[1] | gasifier.main_bolt[2] | gasifier.main_bolt[3] | gasifier.main_bolt[4] | gasifier.main_bolt[5] | gasifier.main_bolt[6] | gasifier.main_bolt[7] | gasifier.main_bolt[8] | gasifier.main_bolt[9] | gasifier.main_bolt[10] | gasifier.main_bolt[11]
+manifold.part.txt,70b4420e73c383519f63:5534406624240229,Gaasitoru kolmikuga,S235 steel,1,CadQuery,1,345551.4302,manifold
+mixer.part.txt,70b4420e73c383519f63:8165613772955723,Gaasi ja õhu segisti,S235 steel,1,CadQuery,1,252707.3442,mixer
+nozzle.part.txt,70b4420e73c383519f63:8366347438975719,Õhudüüs,1.4841 stainless,5,CadQuery,5,26385.6025,gasifier.nozzle[0] | gasifier.nozzle[1] | gasifier.nozzle[2] | gasifier.nozzle[3] | gasifier.nozzle[4]
+opening_frame.part.txt,70b4420e73c383519f63:4969277650263798,Avade tugevdusraam,S355 steel,1,CadQuery,3,44265400.0,opening_frame
+panel_screen.part.txt,70b4420e73c383519f63:2951238153189817,Juhtseina varjeplaat,S235 steel,1,CadQuery,1,6947379.3364,panel_screen
+pipe_post.part.txt,70b4420e73c383519f63:8519983961651998,Gaasitoru tugi,S235 steel,1,CadQuery,1,539086.7873,pipe_post_a
+pivot_bolt.part.txt,70b4420e73c383519f63:8189460750080993,Hinge ja sulguri polt M12,Steel 8.8,2,CadQuery,2,29717.2548,gasifier.pivot_bolt[0] | gasifier.pivot_bolt[1]
+pot_box.part.txt,70b4420e73c383519f63:8746712352639394,Külmakaitse kast,Stone wool with sheet,1,CadQuery,1,10936050.6855,pot_box
+pot_door.part.txt,70b4420e73c383519f63:8008377121052148,Külmakaitse kasti luuk,Stone wool with sheet,1,CadQuery,1,2666695.6019,pot_door
+pot_level.part.txt,70b4420e73c383519f63:3918294327193685,Kondensaadinõu taseme lüliti,304 stainless,1,CadQuery,1,18567.7752,pot_level
+pot_warmer.part.txt,70b4420e73c383519f63:2912920264935511,Külmakaitse kasti glükoolitoru,Copper C110,1,CadQuery,1,43640.5581,pot_warmer
+power_conduit.part.txt,70b4420e73c383519f63:4412198981860634,Jõukaablite kaitsetorud,Galvanized steel,1,STEP,3,25436717.6794,power_conduit
+probe.part.txt,70b4420e73c383519f63:6342739312971603,Süüteelektrood / leegiandur,304 stainless,2,CadQuery,2,64691.676,probes[0] | probes[1]
+radiator.part.txt,70b4420e73c383519f63:7423801838188013,Õhkjahuti,6061-T6,1,CadQuery,1,5931179.4389,radiator
+radiator_cover.part.txt,70b4420e73c383519f63:5073820795023975,Õhkjahuti talvekate,6061-T6,1,CadQuery,1,124598.8143,radiator_cover
+radiator_fan.part.txt,70b4420e73c383519f63:8919541563369104,Jahutusventilaator 12 V,PA12,1,CadQuery,1,669696.6819,radiator_fan
+radiator_stand.part.txt,70b4420e73c383519f63:411716566147027,Varuradiaatori alus ja kaitse,S235 steel,1,CadQuery,1,6569496.5667,radiator_stand
+relief.part.txt,70b4420e73c383519f63:2473991090470758,Glükooli kaitseklapp 1 bar,360 brass,1,CadQuery,1,65122.1687,relief
+relief_cage.part.txt,70b4420e73c383519f63:2895502349467304,Plahvatusluugi kaitsevõre,S235 steel,1,CadQuery,1,100084.4364,gasifier.relief_cage
+relief_hatch.part.txt,70b4420e73c383519f63:6042954770017632,"Kaitseklapi suunaplaat, alumine",S235 steel,1,CadQuery,1,1574577.8698,relief_hatch
+relief_lid.part.txt,70b4420e73c383519f63:8156370995882288,"Gaasi kaitseklapp DN80, vedrukaanega",304 stainless,1,CadQuery,1,130349.3916,filter_relief
+relief_shield.part.txt,70b4420e73c383519f63:2430950025958155,"Kaitseklapi suunaplaat, ülemine",S235 steel,1,CadQuery,1,1570994.7014,relief_shield
+relief_spring.part.txt,70b4420e73c383519f63:8100107082539898,Tikkpolt M8 vedru ja lukustusmutriga,304 stainless,9,CadQuery,9,57068.0199,gasifier.relief_spring[0] | gasifier.relief_spring[1] | gasifier.relief_spring[2] | gasifier.relief_spring[3] | gasifier.relief_spring[4] | gasifier.relief_spring[5] | filter_springs[0] | filter_springs[1] | filter_springs[2]
+roof_vent.part.txt,70b4420e73c383519f63:4327020089337345,Katuse tuuluti,S235 steel,3,CadQuery,3,3526364.568,roof_vents[0] | roof_vents[1] | roof_vents[2]
+room_heater.part.txt,70b4420e73c383519f63:1516967447018341,Elektriruumi küttekeha,Heater,1,CadQuery,1,8650631.1486,room_heater
+room_lining.part.txt,70b4420e73c383519f63:5552060022937572,Mootoriruumi soojustus,Mineral wool sandwich panel,1,CadQuery,1,420613106.8268,room_lining
+rubber_mount.part.txt,70b4420e73c383519f63:3031945467915267,Kummist võnkesummuti,Rubber and steel,6,CadQuery,6,614495.523,mounts[0] | mounts[1] | mounts[2] | mounts[3] | mounts[4] | mounts[5]
+screen.part.txt,70b4420e73c383519f63:2160521864592759,Punkri kaitseplekk,304 stainless,1,CadQuery,1,2166822.6391,gasifier.screen
+screw_pile.part.txt,70b4420e73c383519f63:6233015994488410,Kruvivai,S355 steel,6,CadQuery,6,35518290.7248,piles[0] | piles[1] | piles[2] | piles[3] | piles[4] | piles[5]
+shaft_gland.part.txt,70b4420e73c383519f63:2544337159351531,Resti võlli tihendipressija,304 stainless,1,CadQuery,1,29420.0198,gasifier.shaft_gland
+shaft_packing.part.txt,70b4420e73c383519f63:5243724303943426,Grafiitnöör 6 mm,Graphite,1,CadQuery,1,7435.0267,gasifier.shaft_packing
+shake_lever.part.txt,70b4420e73c383519f63:2491356984226364,Resti raputushoob,S235 steel,1,CadQuery,1,122022.8464,shake_lever
+shaker_cable.part.txt,70b4420e73c383519f63:1956009575136917,Resti raputustross,304 stainless,1,CadQuery,1,210046.6121,shaker_cable
+shaker_link.part.txt,70b4420e73c383519f63:8748121382574075,Resti raputustrossi kronstein,S235 steel,1,CadQuery,1,194010.4094,shaker_link
+shaker_rod.part.txt,70b4420e73c383519f63:2473665566148721,Resti raputuse varras,304 stainless,1,CadQuery,1,9120.8837,shaker_rod
+shed_fan.part.txt,70b4420e73c383519f63:3737915958787898,Mootoriruumi ventilaator,Fan and hood,1,CadQuery,1,2136455.5072,shed_fan
+shed_gas_pipe.part.txt,70b4420e73c383519f63:8355130147218009,Gaasitoru leegikaitsest tuletõkkeseinani,S235 steel,1,CadQuery,1,339099.5748,shed_gas_pipe
+shed_stop.part.txt,70b4420e73c383519f63:5996407087802308,Teine avariistopp gaasipoole esinurgas,Switch box,2,STEP,2,1748535.4616,shed_stop | platform_stop
+shell.part.txt,70b4420e73c383519f63:6039622624922696,Gaasisti kest,S235 steel,1,CadQuery,1,6070400.3283,gasifier.shell
+shield_switch.part.txt,70b4420e73c383519f63:7481022865481942,Suunaplaadi asendilüliti,Stainless steel,1,CadQuery,1,25780.938,shield_switch
+siren.part.txt,70b4420e73c383519f63:3396918924996671,Sireen ja vilkur õues,Polycarbonate,1,CadQuery,1,1438698.047,siren
+sleeve.part.txt,70b4420e73c383519f63:1686928455060453,Silikoonmuhv DN50,Silicone,2,CadQuery,2,135293.6302,sleeve_a | sleeve_b
+small_gen.part.txt,70b4420e73c383519f63:8666252683895449,Bensiinigeneraator 6 kW,Steel and aluminium,1,CadQuery,1,120162572.5187,small_gen
+stack.part.txt,70b4420e73c383519f63:8892510623639574,Tõrviku toru ja põleti,304 stainless,1,CadQuery,1,1717556.3485,stack
+stack_clamp.part.txt,70b4420e73c383519f63:8013885048273872,Tõrviku klambri pool,S235 steel,2,CadQuery,2,53046.3626,stack_clamps[0] | stack_clamps[1]
+start_button.part.txt,70b4420e73c383519f63:3120897395207530,Nupp START,Polycarbonate,1,CadQuery,1,863643.2708,start_button
+start_fan.part.txt,70b4420e73c383519f63:3506776215580359,Käivitusventilaator,6061-T6,1,CadQuery,1,2648381.284,start_fan
+step.part.txt,70b4420e73c383519f63:3755074167169470,Restastmega platvorm avade ees,S235 steel,1,CadQuery,1,20112098.2973,step_back
+step.part.txt,70b4420e73c383519f63:499927267674636,Restastmega platvorm avade ees,S235 steel,1,CadQuery,1,16489586.2973,step_store
+step.part.txt,70b4420e73c383519f63:6611031020256378,Restastmega platvorm avade ees,S235 steel,1,CadQuery,1,16489586.2973,step_elec
+step.part.txt,70b4420e73c383519f63:692996687656888,Restastmega platvorm avade ees,S235 steel,1,CadQuery,1,13984060.4916,step_front
+stop_button.part.txt,70b4420e73c383519f63:3018714322532087,Nupp STOPP,Polycarbonate,1,CadQuery,1,2021999.2832,stop_button
+store_door.part.txt,70b4420e73c383519f63:3989199099464018,Klotsisalve tuletõkkeuks EI 60,S235 steel,1,STEP,3,55660949.0699,store_door
+thermocouple.part.txt,70b4420e73c383519f63:2699154703806793,Kolde termopaar,304 stainless,1,CadQuery,1,86179.504,gasifier.thermocouple
+throat.part.txt,70b4420e73c383519f63:2985055081382374,Kitsendus,1.4841 stainless,1,CadQuery,1,439400.1655,gasifier.throat
+tool_hook.part.txt,70b4420e73c383519f63:4436902746868838,Proovikangi konks,S235 steel,1,CadQuery,1,2484.3603,tool_hook
+valve_arm.part.txt,70b4420e73c383519f63:437379592349292,Gaasikraani õlg,304 stainless,1,CadQuery,1,71367.6715,valve_arm
+valve_bracket.part.txt,70b4420e73c383519f63:4199641316634066,Gaasikraani trossi kronstein,S235 steel,1,CadQuery,1,134601.6938,valve_bracket
+valve_cable.part.txt,70b4420e73c383519f63:329569839911156,Gaasikraani tross,304 stainless,1,CadQuery,1,341843.9763,valve_cable
+valve_lever.part.txt,70b4420e73c383519f63:2880254057652136,Gaasikraani hoob,S235 steel,1,CadQuery,1,166436.2981,valve_lever
+wall_passage.part.txt,70b4420e73c383519f63:1037229761270514,Gaasitoru tihe läbiviik tuletõkkeseinas,S235 steel,1,CadQuery,1,694739.1495,wall_passage
+work_light.part.txt,70b4420e73c383519f63:5576668191159753,Töövalgusti,Aluminium,3,CadQuery,3,2791562.2197,work_lights[0] | work_lights[1] | work_lights[2]

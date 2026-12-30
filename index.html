@@ -39,13 +39,15 @@
             <option value="spread">Laiendatud</option>
             <option value="cut">Lõige</option>
             <option value="flow">Voolud</option>
+            <option value="hopper">Punkrikaas</option>
             <option value="eco">ECO-7.5</option>
             <option value="panel">Juhtplokk</option>
             <option value="front">Eest</option>
             <option value="back">Tagant</option>
             <option value="top">Pealt</option>
             <option value="end">Mootori poolt</option>
-            <option value="site">Kogu paigaldis</option>
+            <option value="yard">Maja ja õu</option>
+            <option value="site">Algne paigaldis</option>
             <option value="custom" hidden>Vaba vaade</option>
           </select><i data-icon="ChevronDown"></i>
         </label>
@@ -88,11 +90,61 @@
         <label for="power">REF-5 koormus <output id="power-out">5,0 kW</output></label>
         <input id="power" type="range" min="20" max="50" value="50">
         <div id="heat-key"><span>30 °C</span><i></i><span>350 °C</span></div>
-        <p id="flow-help">Joone laius ja liikumiskiirus näitavad suhtelist voolu. Värv näitab temperatuuri, kollased nooled elektrivõimsust. Teekonnad ja näidud on näitlikud.</p>
+        <p id="flow-help">Joone laius ja liikumiskiirus näitavad suhtelist voolu. Värv näitab temperatuuri, kollased nooled elektrivõimsust. Puit liigub salvest punkrisse käsitsi. Teekonnad ja näidud on näitlikud.</p>
         <button id="flow-pause">Peata voolud</button>
+        <button id="show-yard">Vaata ühendusi majaga ↗</button>
       </section>
       <button id="clear-effects">Taasta tavavaade</button>
     </aside>
+    <section id="hopper-ui" aria-label="Punkrikaane avanemine" hidden>
+      <div id="hopper-controls" class="surface">
+        <div class="hopper-row">
+          <strong id="hopper-phase">Kaas suletud</strong>
+          <output id="hopper-angle" for="hopper-time">0°</output>
+          <button id="hopper-camera" aria-pressed="true">Sulgur</button>
+          <button id="hopper-all" aria-pressed="false">Kogu kaas</button>
+        </div>
+        <div class="hopper-row">
+          <button id="hopper-play" class="primary">Ava kaas</button>
+          <input id="hopper-time" type="range" min="0" max="1000" value="0" aria-label="Avanemise etapp">
+          <button id="hopper-rewind">Algusse</button>
+        </div>
+        <div id="hopper-note"><b>R1 · kavand</b> <span>Riivi tihvt on väljas. Rulli tõmme ja fikseerumine on eeldused. Aeg on näitlik.</span></div>
+      </div>
+      <div id="hopper-key" class="surface"><span>Rull</span><span>Riivi tihvt</span><span>Kaas</span></div>
+    </section>
+    <section id="yard-ui" hidden aria-label="Maja ja välisühendused">
+      <div id="yard-labels"></div>
+      <aside class="surface" id="yard-card">
+        <div class="yard-tabs">
+          <button data-yard="routes">Voolud</button><button data-yard="heat">Soojussõlm</button><button data-yard="gaps">Kaugused</button>
+        </div>
+        <div id="yard-routes">
+          <label><input id="yard-wood" type="checkbox" checked><i></i>Puit kuurist salve ja punkrisse</label>
+          <label><input id="yard-ac" type="checkbox" checked><i></i>230 V AC majja ja tarbijatele</label>
+          <label><input id="yard-pv" type="checkbox" checked><i></i>PV alalisvool inverterisse</label>
+          <label><input id="yard-loop" type="checkbox" checked><i></i>Kuum glükool majja</label>
+          <label><input id="yard-return" type="checkbox" checked><i></i>Jahe glükool tagasi</label>
+          <label><input id="yard-backup" type="checkbox"><i></i>Varutoide bensiiniga</label>
+          <p>Hooajavaru viiakse kuurist salve. Punkrit täidetakse ämbriga. Varutoide asendab puugaasigeneraatori. AC ja PV kaablid kulgevad eraldi torudes.</p>
+        </div>
+        <div id="yard-heat" hidden>
+          <strong>Plaatsoojusvaheti</strong>
+          <p>Glükool annab soojuse üle maja veeringile. Vedelikud ei segune.</p>
+          <p>Oranž veetoru viib soojuse 2000 l akupaaki, sinine toob jaheda vee tagasi. REF-5 hinnang on 15–17 kW soojust 5 kW elektrivõimsuse juures.</p>
+        </div>
+        <div id="yard-gaps" hidden>
+          <div id="yard-distances"></div>
+          <p>Hoonete kuja on üldjuhul vähemalt 8 m. Väiksema vahe korral tuleb tule levikut ehituslikult piirata. Üle 0,5 m eenduvad põlevosad võivad kuja vähendada.</p>
+          <p>Joonise 18 siht on vähemalt 15 m maja avadeni. CDC soovitus on hoida bensiinigeneraator õues, avadest üle 20 jala (6,096 m) kaugusel.</p>
+          <p>Vahed on plaanil välispiiride vahel. Varjualuse 6,06 m vahe vajab tuleohutuse hinnangut. Kontrolli ka avasid, heitgaasi suunda ja tuult.</p>
+          <p>Punane ring tähistab joonise 18 tõrviku 3 m raadiust. See ei määra ohutut viibimisala. Otsauste ette jäta 3 m hooldusruumi.</p>
+          <p><a href="https://www.riigiteataja.ee/akt/123022021013#para22" target="_blank" rel="noopener">Kuja § 22 ↗</a> · <a href="https://www.cdc.gov/carbon-monoxide/about/" target="_blank" rel="noopener">CO ja generaator ↗</a></p>
+        </div>
+        <button id="yard-pause">Peata voolud</button>
+        <small>Joonise 18 näidis · trassid skemaatilised · ohutus kinnitamata</small>
+      </aside>
+    </section>
     <p id="loading" role="status">Mudeli laadimine…</p>
     <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/drawings.pdf">Laadi alla algsed joonised</a></noscript>
     <div class="zoom" role="group" aria-label="Suurendus">

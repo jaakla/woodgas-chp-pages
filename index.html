@@ -35,6 +35,10 @@
         <label class="control"><i data-icon="Box"></i>
           <select id="view" aria-label="Vaade" disabled>
             <option value="iso">Ruumivaade</option>
+            <option value="glass">Läbipaistev</option>
+            <option value="spread">Laiendatud</option>
+            <option value="cut">Lõige</option>
+            <option value="flow">Voolud</option>
             <option value="eco">ECO-7.5</option>
             <option value="panel">Juhtplokk</option>
             <option value="front">Eest</option>
@@ -45,10 +49,50 @@
             <option value="custom" hidden>Vaba vaade</option>
           </select><i data-icon="ChevronDown"></i>
         </label>
+        <button class="control" id="inspect" aria-label="Lõige ja voolud" aria-expanded="false" aria-controls="inspector" disabled><i data-icon="SlidersHorizontal"></i><b>Lõige ja voolud</b></button>
         <button id="full" class="control" title="Täisekraanile" aria-label="Täisekraanile"><i data-icon="Maximize"></i></button>
       </div>
     </div>
 
+    <aside id="inspector" class="surface" aria-label="Mudeli tööriistad" hidden>
+      <div class="inspect-title"><strong>Uuri mudelit</strong><button id="inspect-close" aria-label="Sulge tööriistad"><i data-icon="X"></i></button></div>
+      <div id="modes" role="group" aria-label="Tööriist">
+        <button data-mode="layers" aria-pressed="true">Koost</button>
+        <button data-mode="cut" aria-pressed="false">Lõige</button>
+        <button data-mode="flow" aria-pressed="false">Voolud</button>
+      </div>
+      <section id="layers-options">
+        <label for="glass">Läbipaistvus <output id="glass-out">0%</output></label>
+        <input id="glass" type="range" min="0" max="95" step="5" value="0">
+        <label class="tick"><input id="skin" type="checkbox" checked> Ainult kest ja uksed</label>
+        <label for="spread">Kooste laotus <output id="spread-out">0%</output></label>
+        <input id="spread" type="range" min="0" max="100" step="1" value="0">
+        <p>Laotus nihutab seadmerühmi ja detaile. Voolude kuvamisel liiguvad osad tagasi algasendisse.</p>
+      </section>
+      <section id="cut-options" hidden>
+        <label class="tick"><input id="cut-on" type="checkbox"> Lõiketasand</label>
+        <div class="directions" role="group" aria-label="Tasandi normaal">
+          <button data-axis="x">X</button><button data-axis="y">Y</button><button data-axis="z">Z</button><button data-axis="camera">Vaatest</button>
+        </div>
+        <label for="az">Asimuut <output id="az-out"></output></label>
+        <input id="az" type="range" min="-180" max="180" value="90">
+        <label for="tilt">Tõusunurk <output id="tilt-out"></output></label>
+        <input id="tilt" type="range" min="-90" max="90" value="0">
+        <label for="slice">Tasandi asukoht (mm) <input id="cut-mm" aria-label="Asukoht normaalil millimeetrites" type="number" step="1" value="-775"></label>
+        <input id="slice" type="range" min="-3000" max="3000" value="-775">
+        <div class="directions"><button id="point" aria-pressed="false">Vali punkt</button><button id="flip" aria-pressed="false">Pööra lõige</button></div>
+        <p id="cut-help">Asukoht on kaugus nullpunktist piki normaali. Lõikepinnad jäävad avatuks.</p>
+      </section>
+      <section id="flow-options" hidden>
+        <div id="streams"></div>
+        <label for="power">REF-5 koormus <output id="power-out">5,0 kW</output></label>
+        <input id="power" type="range" min="20" max="50" value="50">
+        <div id="heat-key"><span>30 °C</span><i></i><span>350 °C</span></div>
+        <p id="flow-help">Joone laius ja liikumiskiirus näitavad suhtelist voolu. Värv näitab temperatuuri, kollased nooled elektrivõimsust. Teekonnad ja näidud on näitlikud.</p>
+        <button id="flow-pause">Peata voolud</button>
+      </section>
+      <button id="clear-effects">Taasta tavavaade</button>
+    </aside>
     <p id="loading" role="status">Mudeli laadimine…</p>
     <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/drawings.pdf">Laadi alla algsed joonised</a></noscript>
     <div class="zoom" role="group" aria-label="Suurendus">

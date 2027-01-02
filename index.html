@@ -11,229 +11,147 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="./"><i data-icon="Box"></i>Puugaasiseade<span>, eesmärk 7,5 kW</span></a>
+    <h1>Puugaasiseade<span>, eesmärk 7,5 kW</span></h1>
     <nav aria-label="Projekt">
-      <a href="#model" aria-current="page">3D-vaade</a>
-      <button data-dialog="safety" aria-label="Lahtised ohutusküsimused"><i data-icon="TriangleAlert"></i><span>Ohutusküsimused</span></button>
+      <button data-dialog="safety"><i data-icon="TriangleAlert"></i>Ohutusküsimused</button>
+      <button data-dialog="catalog" aria-label="Osad" disabled><i data-icon="Search"></i><span>Osad</span></button>
+      <button data-dialog="downloads" aria-label="Laadi alla"><i data-icon="Download"></i><span>Laadi alla</span></button>
       <button data-dialog="info" aria-label="Projektist"><i data-icon="Info"></i><span>Projektist</span></button>
-      <button data-dialog="downloads" class="primary" aria-label="Laadi alla"><i data-icon="Download"></i><span>Laadi alla</span></button>
+      <button class="share" aria-label="Jaga linki selle vaatega" disabled><i data-icon="Share2"></i><span>Jaga</span></button>
     </nav>
   </header>
 
-  <main>
-    <canvas id="model" tabindex="0" aria-label="Konteineri 3D-mudel. Pööramiseks lohista, nihutamiseks lohista hiire parema nupuga. Suurendamiseks vii kaks sõrme lahku. Klaviatuuriga saad detaile valida menüüst „Osad“."></canvas>
-    <div class="top">
-      <div>
-        <h1>Konteineri koost</h1>
-        <p id="subtitle">Soojuse ja elektri koostootmine puugaasist</p>
-      </div>
-      <div class="views">
-        <label class="control"><i data-icon="Box"></i>
-          <select id="view" aria-label="Vaade" disabled>
-            <option value="iso">Ruumivaade</option>
-            <option value="sensors">Andurid ja juhtmed</option>
-            <option value="glass">Läbipaistev</option>
-            <option value="spread">Laiendatud</option>
-            <option value="cut">Lõige</option>
-            <option value="flow">Voolud</option>
-            <option value="panel">Juhtsein</option>
-            <option value="front">Eest</option>
-            <option value="back">Tagant</option>
-            <option value="top">Pealt</option>
-            <option value="end">Mootori poolt</option>
-            <option value="yard">Maja ja õu</option>
-            <option value="site">Kogu paigaldis</option>
-            <option value="custom" hidden>Vaba vaade</option>
-          </select><i data-icon="ChevronDown"></i>
-        </label>
-        <button class="control" id="inspect" aria-label="Lõige ja voolud" aria-expanded="false" aria-controls="inspector" disabled><i data-icon="SlidersHorizontal"></i><b>Lõige ja voolud</b></button>
-        <button id="full" class="control" title="Täisekraanile" aria-label="Täisekraanile"><i data-icon="Maximize"></i></button>
-      </div>
-    </div>
+  <div id="views" role="group" aria-label="Vaade"></div>
 
-    <aside id="inspector" class="surface" aria-label="Mudeli tööriistad" hidden>
-      <div class="inspect-title"><strong>Uuri mudelit</strong><button id="inspect-close" aria-label="Sulge tööriistad"><i data-icon="X"></i></button></div>
-      <div id="modes" role="group" aria-label="Tööriist">
-        <button data-mode="layers" aria-pressed="true">Koost</button>
-        <button data-mode="cut" aria-pressed="false">Lõige</button>
-        <button data-mode="flow" aria-pressed="false">Voolud</button>
-        <button data-mode="sensors" aria-pressed="false">Andurid</button>
+  <main>
+    <div id="picture">
+      <canvas id="model" tabindex="0" aria-describedby="help" aria-label="Konteineri 3D-mudel"></canvas>
+      <canvas id="top" aria-hidden="true"></canvas>
+      <p id="danger" role="status" hidden></p>
+      <p id="loading" role="status">Mudeli laadimine…</p>
+      <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/Puugaasiseade_joonised_v0.1.pdf">Laadi alla joonised</a></noscript>
+      <div class="zoom" role="group" aria-label="Pilt">
+        <button id="plus" title="Suurenda" aria-label="Suurenda" disabled><i data-icon="Plus"></i></button>
+        <button id="minus" title="Vähenda" aria-label="Vähenda" disabled><i data-icon="Minus"></i></button>
+        <button id="fit" title="Mahuta pilti" aria-label="Mahuta pilti" disabled><i data-icon="Scan"></i></button>
+        <button id="pause" title="Peata liikumine" aria-label="Peata liikumine" hidden><i data-icon="Pause"></i></button>
+        <button id="full" title="Täisekraanile" aria-label="Täisekraanile"><i data-icon="Maximize2"></i></button>
       </div>
-      <section id="layers-options">
-        <label for="glass">Läbipaistvus <output id="glass-out">0%</output></label>
-        <input id="glass" type="range" min="0" max="95" step="5" value="0">
-        <label class="tick"><input id="skin" type="checkbox" checked> Ainult kest ja uksed</label>
-        <label for="spread">Kooste laotus <output id="spread-out">0%</output></label>
-        <input id="spread" type="range" min="0" max="100" step="1" value="0">
-        <p>Laotus nihutab seadmerühmi ja detaile. Voolude kuvamisel liiguvad osad tagasi algasendisse.</p>
-      </section>
-      <section id="cut-options" hidden>
-        <label class="tick"><input id="cut-on" type="checkbox"> Lõiketasand</label>
-        <div class="directions" role="group" aria-label="Tasandi normaal">
-          <button data-axis="x">X</button><button data-axis="y">Y</button><button data-axis="z">Z</button><button data-axis="camera">Vaatest</button>
-        </div>
-        <label for="az">Asimuut <output id="az-out"></output></label>
-        <input id="az" type="range" min="-180" max="180" value="90">
-        <label for="tilt">Tõusunurk <output id="tilt-out"></output></label>
-        <input id="tilt" type="range" min="-90" max="90" value="0">
-        <label for="slice">Tasandi asukoht (mm) <input id="cut-mm" aria-label="Asukoht normaalil millimeetrites" type="number" step="1" value="-775"></label>
-        <input id="slice" type="range" min="-3000" max="3000" value="-775">
-        <div class="directions"><button id="point" aria-pressed="false">Vali punkt</button><button id="flip" aria-pressed="false">Pööra lõige</button></div>
-        <p id="cut-help">Asukoht on kaugus nullpunktist piki normaali. Lõikepinnad jäävad avatuks.</p>
-      </section>
-      <section id="flow-options" hidden>
-        <div id="streams"></div>
-        <p id="power-label">Koormus</p>
-        <div id="power" class="directions" role="group" aria-labelledby="power-label">
-          <button data-kw="3" aria-pressed="false">3 kW</button><button data-kw="5" aria-pressed="true">5 kW</button><button data-kw="7.5" aria-pressed="false">7,5 kW</button>
-        </div>
-        <p id="power-note" class="hold" hidden><b>7,5 kW on eesmärk, aste on vabastamata.</b> Enne tuleb 5 kW mõõta kaalutud täitmisega, siis 6–6,5 kW (WG-18).</p>
-        <div id="heat-key"><span>30 °C</span><i></i><span>350 °C</span></div>
-        <div class="flow-actions">
-          <button id="flow-pause">Peata voolud</button>
-          <button id="show-balance">Kogused ↓</button>
-        </div>
-        <section class="balance" id="flow-balance"></section>
-        <p id="flow-help">Joone laius ja liikumiskiirus näitavad suhtelist voolu. Värv näitab temperatuuri, kollased nooled elektrivõimsust. Puit liigub salvest punkrisse käsitsi. Elekter läheb kilbi A11 ja lüliti 6 kaudu kraavi ja majja: inverter ja akud on seal. Glükooliringi trass on joonistamata (WG-09), joon on näitlik. Näidud on arvutatud.</p>
-        <button id="show-yard">Vaata ühendusi majaga ↗</button>
-      </section>
-      <section id="sensors-options" hidden>
-        <label class="tick"><input id="sensors-on" type="checkbox"> Andurid ja juhtmed esile</label>
-        <p>Klõpsa andurit mudelil või loendis. Tähised on samad mis elektriskeemidel.</p>
-        <div id="sensor-list"></div>
-        <p>Osa andureid pole mudelis: tüübid ja kohad on lahtised (WG-07). B32, B33, B39, B42 ja B99 on ettepanekud. Akuruumi andurid on majas, ruum on valimata (WG-22). M9, M10 ja M12 on varupesad.</p>
-      </section>
-      <button id="clear-effects">Taasta tavavaade</button>
-    </aside>
-    <svg id="sensor-lines" aria-hidden="true" hidden></svg>
-    <div id="sensor-labels" hidden></div>
-    <section id="yard-ui" hidden aria-label="Maja ja välisühendused">
-      <div id="yard-labels"></div>
-      <aside class="surface" id="yard-card">
-        <div class="yard-tabs">
-          <button data-yard="routes">Voolud</button><button data-yard="heat">Soojussõlm</button><button data-yard="gaps">Kaugused</button>
-        </div>
-        <div id="yard-routes">
-          <label><input id="yard-wood" type="checkbox" checked><i></i>Puit kuurist salve ja punkrisse</label>
-          <label><input id="yard-chp" type="checkbox" checked><i></i>Puugaasi elekter inverterisse majas</label>
-          <label><input id="yard-pv" type="checkbox" checked><i></i>Päikesevool inverterisse majas</label>
-          <label><input id="yard-ac" type="checkbox" checked><i></i>230 V maja tarbijatele</label>
-          <label><input id="yard-plant" type="checkbox" checked><i></i>230 V majast tagasi konteinerisse</label>
-          <label><input id="yard-loop" type="checkbox" checked><i></i>Kuum glükool majja</label>
-          <label><input id="yard-return" type="checkbox" checked><i></i>Jahe glükool tagasi</label>
-          <label><input id="yard-backup" type="checkbox"><i></i>Varutoide bensiiniga</label>
-          <section class="balance" id="yard-balance"></section>
-          <p id="backup-note" hidden>Varutoitel puugaasi elektrit ei tule: lüliti 6 valib puugaasi või bensiini. Bensiinigeneraatori tootja keelab hübriidinverteri toitmise, vaja on kirjalikku luba (WG-24).</p>
-          <details class="house-year">
-            <summary>Maja aastabilanss · leht 35</summary>
-            <p>Maja vajab aastas 3 300 kWh. Päikesepaneelid annavad 13 000 kWh: 2 800 kWh majja, 3 700 kWh soojaks, 6 500 kWh jääb kasutamata.</p>
-            <p>Puugaas annab 540 kWh ja bensiinigeneraator 50 kWh. Selleks on lehtpuuga vaja u 34 täitmist energiapiiriga, nii 5 kW kui ka 7,5 kW juures. Sihtvõimsusel piisaks 27 kella järgi, kui kaalutud täitmised lubavad energiapiiri tõsta.</p>
-            <p>Salve mahub 1,32 t lehtpuitu. Arvesta ühe lisatäitmisega hooajal. Salve täida ainult siis, kui seade on külm ja CO näit on 0.</p>
-          </details>
-          <p><b>Akud ja inverter on majas akuruumis. Ruum on valimata (WG-22).</b> Kast mudelil ei näita ruumi kohta. Päikesepaneelide kaablid jäävad majja.</p>
-          <p>Majja läheb kolm eraldi kaitsetoru: generaatorite kaabel W4, konteineri 230 V kaabel W5 ja signaalid. Mõlemad otsad peavad olema gaasitihedad. Õues on igal torul tuulutatud vahe, et vingugaas ei jõuaks majja.</p>
-          <p>Puit viiakse kuurist salve, punkrit täidetakse ämbriga. Täitmisplatvorm on 1,8 m aias. Kilbid A10 ja A11 on aiast väljas (WG-25).</p>
-        </div>
-        <div id="yard-heat" hidden>
-          <strong>Plaatsoojusvaheti</strong>
-          <p>Glükool annab soojuse üle maja veeringile. Vedelikud ei segune.</p>
-          <p>Oranž veetoru viib soojuse 2000 l akupaaki, sinine toob jaheda vee tagasi. Hinnang on u 20 kW soojust 5 kW elektri juures ja u 27 kW, kui võimsus on 7,5 kW.</p>
-          <p>Enne süütamist peab paak olema kuni 40 °C. Üks täitmine soojendab seda 20–35 kraadi, okaspuuga vähem. Ükski andur ei takista süütamist, kui paak on soojem (WG-09).</p>
-          <p>Glükoolitorude trass on kinnitamata (WG-09). Jahtumine ilma pumbata on samuti kinnitamata.</p>
-        </div>
-        <div id="yard-gaps" hidden>
-          <div id="yard-distances"></div>
-          <p>Hoonete kuja on üldjuhul vähemalt 8 m. Väiksema vahe korral tuleb tule levikut ehituslikult piirata. Üle 0,5 m eenduvad põlevosad võivad kuja vähendada.</p>
-          <p>Lehe 18 siht on vähemalt 15 m maja avadeni. CDC soovitus on hoida bensiinigeneraator õues, avadest üle 20 jala (6,096 m) kaugusel.</p>
-          <p>Vahed on plaanil välispiiride vahel. Varjualuse 6,06 m vahe vajab tuleohutuse hinnangut. Kontrolli ka avasid, heitgaasi suunda ja tuult.</p>
-          <p>Punane ring on lehe 18 järgi 3 m tõrvikust: seal tohib olla ainult mittepõlev katus ja sein. See ei määra ohutut viibimisala. Otsauste ette jäta 3 m hooldusruumi.</p>
-          <p><a href="https://www.riigiteataja.ee/akt/123022021013#para22" target="_blank" rel="noopener">Kuja § 22 ↗</a> · <a href="https://www.cdc.gov/carbon-monoxide/about/" target="_blank" rel="noopener">CO ja generaator ↗</a></p>
-        </div>
-        <button id="yard-pause">Peata voolud</button>
-        <small>Lehe 18 näidis · trassid on skemaatilised · kaugused kinnitab spetsialist</small>
-      </aside>
-    </section>
-    <p id="loading" role="status">Mudeli laadimine…</p>
-    <noscript><style>#loading {display:none}</style>Mudeli vaatamiseks luba JavaScript. <a href="downloads/Puugaasiseade_joonised_v0.1.pdf">Laadi alla joonised</a></noscript>
-    <div class="zoom" role="group" aria-label="Suurendus">
-      <button id="plus" class="control" title="Suurenda" aria-label="Suurenda" disabled><i data-icon="Plus"></i></button>
-      <button id="minus" class="control" title="Vähenda" aria-label="Vähenda" disabled><i data-icon="Minus"></i></button>
-      <button id="fit" class="control" title="Mahuta vaatesse" aria-label="Mahuta vaatesse" disabled><i data-icon="Scan"></i></button>
-    </div>
-    <canvas id="axes" width="216" height="216" aria-hidden="true"></canvas>
-    <div class="tools">
-      <aside id="selection" class="surface" hidden>
-        <div aria-live="polite">
-          <strong id="name"></strong>
-          <small id="detail"></small>
-          <small id="note"></small>
-        </div>
-        <button id="isolate" aria-pressed="false">Näita eraldi</button>
+      <aside id="selection" aria-label="Valitud osa" hidden>
+        <div aria-live="polite"><strong id="name"></strong><small id="detail"></small><small id="note"></small></div>
+        <button id="only" aria-pressed="false">Näita eraldi</button>
         <button id="clear" title="Tühista valik" aria-label="Tühista valik"><i data-icon="X"></i></button>
       </aside>
-      <div class="toolbar surface" role="group" aria-label="Mudeli juhtimine">
-        <button id="sensors" aria-pressed="false" aria-label="Andurid ja juhtmed" title="Peida kest, tõsta andurid ja juhtmed esile" disabled><i data-icon="Cable"></i><span>Andurid<span class="wide">&nbsp;ja juhtmed</span></span></button>
-        <button id="orbit" aria-pressed="false" title="Käivita või peata vaate pööramine" disabled><i data-icon="Play"></i>Pööra</button>
-        <button id="shell" aria-pressed="true" title="Näita või peida väliskest ja uksed" disabled><i data-icon="Layers"></i>Kest</button>
-        <button id="parts" data-dialog="catalog" disabled><i data-icon="List"></i>Osad</button>
-        <button id="reset" title="Taasta algvaade ja tühista valik" disabled><i data-icon="RotateCcw"></i>Algvaade</button>
-      </div>
+      <p id="toast" role="status" hidden></p>
     </div>
+    <div id="gasnote" hidden>
+      <div class="ramp"><span class="ends"><span>alla 40 °C</span><span>150</span><span>400</span><span>800</span><span>kuumem</span></span></div>
+      <ul class="keys"><li><i class="key gas"></i>puugaas, ligi 20% CO</li><li><i class="key exhaust"></i>heitgaas, vähem CO</li><li><i class="key air"></i>õhk</li></ul>
+      <button id="moment" aria-expanded="false" aria-controls="panel"></button>
+      <p class="warn"><b>Jahe puugaas on sama mürgine kui kuum. Seda ei ole näha.</b> Värv näitab ainult temperatuuri. Pilve kuju on näitlik. Midagi ei ole mõõdetud.</p>
+    </div>
+    <p id="status" class="unseen" role="status" aria-live="polite"></p>
+    <p id="help" class="unseen">Lohista, et pöörata. Hiire parema nupuga või kahe sõrmega saab nihutada. Klaviatuuril: nooled pööravad, pluss ja miinus suurendavad, 0 mahutab pildi, klahvid 1–9 lülitavad kihte. Klahvid ei ole juhtseina nupud.</p>
   </main>
+
+  <div id="layers" role="group" aria-label="Kihid">
+    <button id="more" aria-expanded="false" aria-controls="panel"><i data-icon="Info"></i>Selgitus</button>
+  </div>
+
+  <aside id="panel" aria-label="Selgitus">
+    <button id="sheet-close" aria-label="Sulge selgitus"><i data-icon="X"></i></button>
+    <div id="explain"></div>
+    <details id="tools">
+      <summary>Tööriistad: lõige, läbipaistvus, laotus</summary>
+      <label class="tick"><input id="cut-on" type="checkbox"> Lõika mudel läbi</label>
+      <div class="choice four" role="group" aria-label="Lõike suund"><div>
+        <button data-axis="x">X</button><button data-axis="y">Y</button><button data-axis="z">Z</button><button data-axis="view">Vaatest</button>
+      </div></div>
+      <label for="cut-mm">Lõike koht, mm <input id="cut-mm" type="number" step="1" value="-775"></label>
+      <input id="cut-slide" type="range" min="-3000" max="3000" value="-775" aria-label="Lõike koht">
+      <label for="cut-turn">Pööre ümber püsttelje <output id="cut-turn-out"></output></label>
+      <input id="cut-turn" type="range" min="-180" max="180" value="90">
+      <label for="cut-tilt">Kalle <output id="cut-tilt-out"></output></label>
+      <input id="cut-tilt" type="range" min="-90" max="90" value="0">
+      <div class="choice two"><div><button id="cut-point" aria-pressed="false">Vali punkt</button><button id="cut-flip" aria-pressed="false">Näita teist poolt</button></div></div>
+      <p class="small">X on piki konteinerit, Y taha ja Z üles. Koht on kaugus joonise nullpunktist.</p>
+      <label for="glass">Läbipaistvus <output id="glass-out">0%</output></label>
+      <input id="glass" type="range" min="0" max="95" step="5" value="0">
+      <label class="tick"><input id="glass-shell" type="checkbox" checked> Ainult seinad ja uksed</label>
+      <label for="spread">Laotus <output id="spread-out">0%</output></label>
+      <input id="spread" type="range" min="0" max="100" value="0">
+      <p class="small">Laotus nihutab osad üksteisest eemale. <b id="spread-note" hidden>Liikuvaid jooni ja silte laotatud mudelil ei ole.</b></p>
+      <button id="tools-reset" class="wide">Taasta vaate algseis</button>
+    </details>
+    <nav class="links" aria-label="Lisateave">
+      <button data-dialog="safety">Ohutusküsimused</button><button data-dialog="amounts">Kogused</button><button data-dialog="catalog">Osad</button>
+      <button data-dialog="info">Projektist</button><button data-dialog="downloads">Laadi alla</button><button class="share">Jaga</button>
+    </nav>
+    <p class="small">Lohista mudelit, et pöörata. Kui mudel on valitud, pööravad nooleklahvid ja klahvid 1–9 lülitavad kihte. Need ei ole juhtseina nupud 1–8.</p>
+  </aside>
+
   <footer>
-    <span><i data-icon="TriangleAlert"></i><span class="mark"><span>Versioon 0.1, füüsiliselt ehitamata ja katsetamata</span><b>Enne WG-03 ja WG-04 lahendamist ei süüdata</b></span></span>
-    <span class="hints"><i data-icon="Mouse"></i>Lohista pööramiseks <span>Suumi hiirerattaga</span></span>
+    <i data-icon="TriangleAlert"></i><span>Versioon 0.1, füüsiliselt ehitamata ja katsetamata</span><b>Ei süüdata: WG-02, 03, 04, 07, 08 ja 09 on lahendamata</b>
   </footer>
 
+  <dialog id="amounts" aria-labelledby="amounts-title">
+    <div class="heading"><h2 id="amounts-title">Kogused</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
+    <div class="body"><section class="balance"></section></div>
+  </dialog>
   <dialog id="info" aria-labelledby="info-title">
     <div class="heading"><h2 id="info-title">Projektist</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
     <div class="body">
-      <p class="warning"><b>Versioon 0.1, füüsiliselt ehitamata ja katsetamata.</b> Nende failide järgi ei tohi seadet ehitada, ühendada ega käitada. Enne WG-03 ja WG-04 lahendamist seadet ei süüdata. <button class="link" data-dialog="safety">Lahtised ohutusküsimused</button></p>
+      <p class="warning"><b>Versioon 0.1, füüsiliselt ehitamata ja katsetamata.</b> Nende failide järgi ei tohi seadet ehitada, ühendada ega käitada. Seadet ei süüdata enne, kui punkri tugevus, plahvatuspaneel ja leegi tee on kinnitatud (WG-03, WG-04) ning WG-02, WG-07, WG-08 ja WG-09 on lahendatud. Ka siis on ülempiir 5 kW. <button class="link" data-dialog="safety">Lahtised ohutusküsimused</button></p>
       <p>Projekt näeb ette, et 20-jalasesse kõrgesse merekonteinerisse paigaldatakse puugaasigeneraator, mootor ja elektrigeneraator. Seade annaks kodule talvel elektrit ja soojust.</p>
-      <p><b>Eesmärk on 7,5 kW. Kuni see aste on vabastamata, on suurim aste 5 kW.</b> 7,5 kW aste vabaneb alles siis, kui 5 kW on mõõdetud (WG-18), jahtumine ilma pumbata on mõõdetud (WG-09) ning inverteri ja generaatori tootja on kirjalikult vastanud (WG-01). Samal töökorral lühendab paigaldaja kella: 2 h 45 min lehtpuuga ja 2 h okaspuuga (WG-02).</p>
+      <p><b>Eesmärk on 7,5 kW. Kuni see aste on vabastamata, on suurim aste 5 kW.</b> 7,5 kW aste vabaneb alles siis, kui 5 kW on mõõdetud (WG-18), jahtumine ilma pumbata on mõõdetud (WG-09) ning inverteri ja generaatori tootja on kirjalikult vastanud (WG-01). Samal töökorral lühendab paigaldaja ohutusrelee kella: 2 h 45 min lehtpuuga ja 2 h okaspuuga, lõpp algab 10 min varem (WG-02).</p>
+      <p>Punkri peal on ümmargune plahvatuspaneel DN600. Kui gaas punkris süttib, peab see avanema 0,10 bar ± 25 mbar juures ja leek läheb üles läbi toru ja katuse, arvutatud kuni 3,6 m paneelist. Seda ei ole katsetatud.</p>
       <p>Puugaas läbib tsükloni, jahutid ja filtri ning jõuab Toyota 4Y mootorisse. Jahutusringi soojus läheb majja 2000 l akupaaki.</p>
       <p>Akud ja inverter on majas akuruumis. <b>Ruum on valimata (WG-22).</b> Konteineri juures on ohutusrelee, juhtsein ning kilbid A10 ja A11.</p>
-      <p>Käigu lõpetab inimene musta nupuga LÕPETA kohe, kui üks neist täitub:</p>
+      <p>Käik lõpeb sujuvalt: koormus läheb maha, mootor käib 5 minutit tühjalt ja seiskub, ülejäänud gaas põleb toru otsas ära. Lõpp algab ise sellest, mis tuleb esimesena:</p>
       <ol>
         <li>näidik P20 jõuab energiapiirini: 16 kWh lehtpuuga või 11,8 kWh okaspuuga;</li>
-        <li>kontaktori K1 esimesest sulgumisest on möödas 3 h 30 min lehtpuuga või 2 h 30 min okaspuuga;</li>
-        <li>taseme lüliti B43 näitab, et puitu on vähe.</li>
+        <li>voolu algusest ehk kontaktori K1 esimesest sulgumisest on möödas 3 h 20 min lehtpuuga või 2 h 20 min okaspuuga;</li>
+        <li>taseme lüliti B43 näitab, et puitu on vähe;</li>
+        <li>võimsus on 10 minutit alla 2,7 kW.</li>
       </ol>
-      <p>8 STOPP on ainult hädaks ja annab alati häire.</p>
+      <p>Lehtpuuga tuleb enne energiapiir, okaspuuga aeg. <b>Toon kõlab: seade lõpetab ise, ära vajuta 8. Piir on käes, aga toon ei kõla: vajuta musta nuppu 8 LÕPETA, üks kord.</b></p>
+      <p>Mootor seiskub 6–7 minuti pärast, kõige hiljem u 10 minuti pärast (arvutatud). Teine vajutus nupule 8 seiskab mootori kohe ja jätab jahutamise vahele: ainult vajadusel. Häiret ei tule. Ohutusrelee K0 programm on kirjutamata, see lõpp on ettepanek (WG-02). <b>Üks täiskasvanu on seadme juures süütamisest kuni leegi kustumiseni.</b></p>
+      <p>Punane nupp 0 STOPP on ainult hädaks ja annab alati häire. See ei tee seadet pingevabaks.</p>
       <dl>
         <dt>Elektrivõimsuse eesmärk</dt><dd>7,5 kW</dd>
         <dt>Suurim aste enne 7,5 kW vabastamist</dt><dd>kuni 5 kW</dd>
         <dt>Arvutatud soojus glükooli 5 kW juures</dt><dd>u 20 kW</dd>
         <dt>Arvutatud soojus glükooli 7,5 kW juures</dt><dd>u 27 kW</dd>
         <dt>Punker tasaselt täis</dt><dd>273 l</dd>
-        <dt>Osi mudelis</dt><dd>330</dd>
-        <dt>Kuupäev</dt><dd>01.01.2027</dd>
+        <dt>Osi mudelis</dt><dd>338</dd>
+        <dt>Kuupäev</dt><dd>02.01.2027</dd>
       </dl>
       <h3>Mudeli vaatamine</h3>
-      <p>Konteineri uksed on mudelis avatud. Nupp „Kest“ peidab konteineri seinad. „Andurid ja juhtmed“ tõstab esile andurid, kaablid ja karbid. „Juhtsein“ näitab lüliteid, kilpe ja juhendtahvlit lähedalt. „Kogu paigaldis“ lisab vaiad, kaitsetorud ja bensiinigeneraatori.</p>
-      <p>Klõpsa osal või otsi seda menüüst „Osad“, ka elektriskeemi tähise järgi, näiteks B41. Vaate nihutamiseks lohista kahe sõrme või hiire parema nupuga.</p>
-      <p>Nupp „Pööra“ liigutab ainult kaamerat. Vaatur ei jäljenda seadme tööd.</p>
+      <p>Mudeli kohal on kaheksa vaadet. Vaade valib koha ja lülitab sisse sobivad kihid. Teine vajutus samale vaatele taastab selle algseisu.</p>
+      <p>Mudeli all on üheksa kihti. Neid võib korraga olla mitu. Kiht teeb oma osad täisvärviliseks ja teised kahvatuks. Paremal või nupu „Selgitus“ all on iga kihi seletus.</p>
+      <p>Klõpsa osal või otsi seda loendist „Osad“, ka elektriskeemi tähise järgi, näiteks B41. Konteineri uksed on mudelis avatud.</p>
+      <p>Link aadressiribal avab sama vaate, kihid ja valitud osa. Vaatur näitab, mida on arvutatud. Seadme tööd see ei jäljenda.</p>
     </div>
   </dialog>
   <dialog id="safety" aria-labelledby="safety-title">
     <div class="heading"><h2 id="safety-title">Lahtised ohutusküsimused</h2><button aria-label="Sulge" data-close><i data-icon="X"></i></button></div>
     <div class="body">
-      <p class="warning"><b>Versioon 0.1, füüsiliselt ehitamata ja katsetamata.</b> Ükski neist küsimustest ei ole lahendatud. Enne WG-03 ja WG-04 lahendamist seadet ei süüdata. Lase enne ehitamist pädeval inimesel kontrollida.</p>
+      <p class="warning"><b>Versioon 0.1, füüsiliselt ehitamata ja katsetamata.</b> Ükski neist küsimustest ei ole lahendatud. Seadet ei süüdata enne, kui punkri tugevus, plahvatuspaneel ja leegi tee on kinnitatud (WG-03, WG-04) ning WG-02, WG-07, WG-08 ja WG-09 on lahendatud. Ka siis on ülempiir 5 kW. Lase enne ehitamist pädeval inimesel kontrollida.</p>
       <dl id="issues">
-        <dt>WG-01</dt><dd>Kaitsmed, kaablid ja maandus on arvutatud eelduste järgi. Elektrik peab need kinnitama. Inverteri tootjalt Deye ja generaatori tootjalt Mecc Alte ei ole veel küsitud, kas seadmed lubavad 7,5 kW.</dd>
-        <dt>WG-02</dt><dd>Ohutusrelee K0 programm ja ühtne rikete tabel puuduvad. Kui koormus kaob 7,5 kW juures, jõuab mootor arvutuse järgi 85 ms-ga kiiruseni 1650 p/min. Katsetamata on, kas kaitse jõuab reageerida.</dd>
-        <dt>WG-03</dt><dd><b>Lahendamata ei tohi süüdata.</b> Punkri kaas peab plahvatusrõhu välja laskma ka siis, kui riiv on kinni. Rõhk ja punkri kere tugevus on arvutamata.</dd>
-        <dt>WG-04</dt><dd><b>Lahendamata ei tohi süüdata.</b> Plahvatusluukide ja kaitseklappide suurus ning joa vaba tee on arvutusega kinnitamata.</dd>
-        <dt>WG-05</dt><dd>Akude ja inverteri vahekaugusi ning akude väljatõstmist ei saa kontrollida, kuni ruum on valimata. Ehitusinsener ei ole kontrollinud vaiade ja konteineri raami koormust.</dd>
+        <dt>WG-01</dt><dd>Kaitsmed, kaablid ja maandus on arvutatud eelduste järgi. Elektrik peab need kinnitama. Inverteri tootjalt Deye ja generaatori tootjalt Mecc Alte ei ole veel küsitud, kas seadmed lubavad 7,5 kW. Kuuma ilmaga ei ole kilbis A11 varu: kui varjus on üle 30 °C, on ettepanek kuni 5 kW.</dd>
+        <dt>WG-02</dt><dd><b>Lahendamata ei tohi süüdata.</b> Ohutusrelee K0 programm ja ühtne rikete tabel puuduvad. Ka käigu sujuv lõpp on ainult ettepanek. Kui koormus kaob 7,5 kW juures, jõuab mootor arvutuse järgi 85 ms-ga kiiruseni 1650 p/min. Katsetamata on, kas kaitse jõuab reageerida. Kui glükool ei ringle või gaas on 110 °C, tuleb torust mõne minuti põlemata gaasi ilma sireenita.</dd>
+        <dt>WG-03</dt><dd><b>Lahendamata ei tohi süüdata.</b> Punkri plahvatuspaneel peab avanema 0,10 bar ± 25 mbar juures. Punkris on kuni 361 l gaasi ja selle plahvatuse kiirus on mõõtmata. Tootja ei ole paneeli puidugaasi jaoks lubanud ja keegi ei ole seda siin katsetanud. Andur B76 on lubatud kuni −15 °C. Käsitsi süütaja põlvitab paneeli vahe lähedal: see oht on lahtine.</dd>
+        <dt>WG-04</dt><dd><b>Lahendamata ei tohi süüdata.</b> Leegi tee üles läbi vahe, toru ja katuse on arvutatud, aga katsetamata. Ka kolde, tuhaluugi, süüteava, filtri ja tsükloni tugevus on selle rõhu jaoks arvutamata. Teiste plahvatusluukide ja kaitseklappide suurus ning joa vaba tee on kinnitamata.</dd>
+        <dt>WG-05</dt><dd>Akude ja inverteri vahekaugusi ning akude väljatõstmist ei saa kontrollida, kuni ruum on valimata. Ehitusinsener ei ole kontrollinud vaiade ja konteineri raami koormust ega katuseava, mis lõikab läbi kaks katuse ribi.</dd>
         <dt>WG-06</dt><dd>12 V järeltoite kestus põhineb eeldatud vooludel.</dd>
-        <dt>WG-07</dt><dd>Plahvatusohtlikud alad on määramata, ka mootoriruumis ning kilpide A10 ja A11 juures. Peaaegu kõigi elektriseadmete ja andurite tüübid on lahtised, osal anduritest pole mudelis kohta. Valikul KOORMUS ei ole ühendust inverteriga ja näidiku P19 mõõteahelad on joonistamata. Kuni valik ei mõju, seadet ei süüdata (ettepanek).</dd>
-        <dt>WG-08</dt><dd>Läbipuhumine ei ulatu punkrisse. Gaasiruumis jääb väravate kõrvale tasku, mille tuulutus on katsetamata. Põlemata gaasi ja CO teekond on spetsialistil hindamata.</dd>
-        <dt>WG-09</dt><dd><b>Jahtumine ilma pumbata on kinnitamata.</b> Heitgaasi soojusvaheti kuumeneb arvutuse järgi pärast 7,5 kW käiku tühikäiguga 124 °C-ni ja ilma tühikäiguta 161 °C-ni. Pärast 5 kW käiku on need 111 °C ja 145 °C. Tootja lubab 110 °C: seda ei hoia ka 5 kW. Glükoolitorude trass on joonistamata.</dd>
+        <dt>WG-07</dt><dd><b>Lahendamata ei tohi süüdata.</b> Plahvatusohtlikud alad on määramata, ka mootoriruumis, kilpide A10 ja A11 juures ning paneeli toru ümber. Peaaegu kõigi elektriseadmete ja andurite tüübid on lahtised, osal anduritest pole mudelis kohta. Valikul KOORMUS ei ole ühendust inverteriga ja näidiku P19 mõõteahelad on joonistamata.</dd>
+        <dt>WG-08</dt><dd><b>Lahendamata ei tohi süüdata.</b> Läbipuhumine ei ulatu punkrisse. Gaasiruumis jääb väravate kõrvale tasku, mille tuulutus on katsetamata. Süütamisel tuleb umbes 10 minutit põlemata gaasi, tuulevaikuses võib see jõuda majani. Kui paneel on avanenud, tuleb vingugaasi tunde katusest ja vahest. Gaasi ja CO teekond on spetsialistil hindamata.</dd>
+        <dt>WG-09</dt><dd><b>Lahendamata ei tohi süüdata.</b> <b>Jahtumine ilma pumbata on kinnitamata.</b> Heitgaasi soojusvaheti kuumeneb arvutuse järgi pärast 7,5 kW käiku tühikäiguga 124 °C-ni ja ilma tühikäiguta 161 °C-ni. Pärast 5 kW käiku on need 111 °C ja 145 °C. Tootja lubab 110 °C: seda ei hoia ka 5 kW. Glükoolitorude trass on joonistamata.</dd>
         <dt>WG-18</dt><dd>Kasutegur on eeldus, mõõdetud ei ole midagi. Koldel ei jää 7,5 kW juures peaaegu varu. Seepärast on suurim aste 5 kW, kuni see on mõõdetud kaalutud täitmisega.</dd>
         <dt>WG-21</dt><dd>Häirel on oma toide, aga seadmed on valimata ja katsed tegemata.</dd>
         <dt>WG-22</dt><dd><b>Akuruum majas on valimata.</b> Vaja on tuletõkkesektsiooni, tuulutust otse õue ning Päästeameti ja kindlustuse nõusolekut.</dd>
-        <dt>WG-24</dt><dd>Bensiinigeneraatori tootja keelab hübriidinverteri toitmise.</dd>
-        <dt>WG-25</dt><dd>Riskihinnangus on 90 juhtumit, neist 34 on punased. Nupud 1–8 ning kilbid A10 ja A11 on väljaspool aeda. Kilbid peavad olema lukus. Lukkude tüüp ja nuppude katted on otsustamata.</dd>
+        <dt>WG-24</dt><dd>Bensiinigeneraatori tootja keelab hübriidinverteri toitmise. Kaabli võib pistikusse X10 ühendada ja sealt eemaldada ainult siis, kui 6 KOORMUS on 0 kW ja puugaasi mootor seisab. Bensiinigeneraatori käies on 6 KOORMUS kuni 3 kW.</dd>
+        <dt>WG-25</dt><dd>Riskihinnangus on 105 juhtumit, neist 37 on punased. Mitut asja peab tegema inimene ja ükski andur seda ei kontrolli: vaadata enne iga süütamist paneeli, vahet ja katuse katet, hoida kõik platvormilt ja katuselt eemal ning jääda seadme juurde. Nupud 1–8 ja 0 ning kilbid A10 ja A11 on väljaspool aeda. Kilbid peavad olema lukus. Lukkude tüüp ja nuppude katted on otsustamata.</dd>
       </dl>
       <p>Numbrid on samad joonistel ja elektriskeemidel.</p>
     </div>
@@ -245,13 +163,14 @@
       <div class="files">
         <a href="downloads/Puugaasiseade_joonised_v0.1.pdf" download><span>Joonised, kasutusjuhend ja hoiatused<small>PDF · 50 lehte A3</small></span><i data-icon="Download"></i></a>
         <a href="downloads/Puugaasiseade_juhendtahvel_v0.1.pdf" download><span>Juhendtahvel<small>PDF · 1100 × 600 mm, juhtseinale</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/Puugaasiseade_elektriskeemid_v0.1.pdf" download><span>Elektriskeemid<small>PDF · 25 lehte A3</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/Puugaasiseade_elektriskeemid_v0.1.pdf" download><span>Elektriskeemid<small>PDF · 26 lehte A3</small></span><i data-icon="Download"></i></a>
         <a href="downloads/Puugaasiseade_elektriskeemid_v0.1.zip" download><span>Elektriskeemide lähtefailid<small>ZIP · QElectroTechi projekt, seadmete ja klemmide loend, selgitused inglise keeles</small></span><i data-icon="Download"></i></a>
         <a href="downloads/Puugaasiseade_osade_loend_v0.1.csv" download><span>Osade loend<small>CSV · kõik osad on ootel, ära telli</small></span><i data-icon="Download"></i></a>
-        <a href="downloads/Puugaasiseade_mudel_v0.1_STEP.zip" download><span>3D-mudel, STEP<small>ZIP · 330 osa, CAD-programmile</small></span><i data-icon="Download"></i></a>
+        <a href="downloads/Puugaasiseade_mudel_v0.1_STEP.zip" download><span>3D-mudel, STEP<small>ZIP · 338 osa, CAD-programmile</small></span><i data-icon="Download"></i></a>
         <a href="downloads/Puugaasiseade_mudel_v0.1_IFC.zip" download><span>3D-mudel, IFC<small>ZIP · IFC4, ehitusprogrammile</small></span><i data-icon="Download"></i></a>
       </div>
-      <small class="licenses"><a href="LICENSE.md">Litsentsid</a> · <a href="LICENSES/MIT.txt">MIT</a> · <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> · <a href="LICENSES/CERN-OHL-P-2.0.txt">CERN-OHL-P 2.0</a></small>
+      <small class="licenses"><a href="LICENSE.md">Litsentsid</a> · <a href="LICENSES/MIT.txt">MIT</a> · <a href="LICENSES/CC-BY-4.0.txt">CC BY 4.0</a> · <a href="LICENSES/CERN-OHL-P-2.0.txt">CERN-OHL-P 2.0</a><br>
+        Lehe tarkvara ja kiri: <a href="three-LICENSE.txt">three.js, MIT</a> · <a href="lucide-LICENSE.txt">Lucide, ISC</a> · <a href="inter-LICENSE.txt">Inter, OFL 1.1</a></small>
     </div>
   </dialog>
   <dialog id="catalog" aria-labelledby="catalog-title">
